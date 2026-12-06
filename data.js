@@ -1498,6 +1498,58 @@ window.OREFARER_DATA = {
       "fuel_cartridge_pct_per_min": 0
     },
     {
+      "name": "Liquid Hydrogen Veyran Steel Laser",
+      "faction": "Veyra",
+      "base_seconds": 115200,
+      "base_fee_c": 1920,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Iron Laser Head": 3,
+        "Carbon Laser Head": 3,
+        "Pressure Vessel": 6,
+        "Veyran Steel Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Steel at 0.23 m³/s using two deposits on the same asteroid. Requires Mining level 1. Primary material: Iron (98%). Secondary material: Carbon (2%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 7.5% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 3,
+      "ore": "Unrefined Steel",
+      "targets": [
+        "Unrefined Steel"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.22999999999999998,
+      "fuel_cartridge_pct_per_min": 7.5
+    },
+    {
+      "name": "Nuclear Veyran Steel Laser",
+      "faction": "Veyra",
+      "base_seconds": 172800,
+      "base_fee_c": 2880,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Iron Laser Head": 3,
+        "Carbon Laser Head": 3,
+        "Pressure Vessel": 6,
+        "Veyran Steel Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Steel at 0.26 m³/s using two deposits on the same asteroid. Requires Mining level 1. Primary material: Iron (98%). Secondary material: Carbon (2%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 15% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 3,
+      "ore": "Unrefined Steel",
+      "targets": [
+        "Unrefined Steel"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.26,
+      "fuel_cartridge_pct_per_min": 15
+    },
+    {
       "name": "T4 Veyran Steel Laser",
       "faction": "Veyra",
       "base_seconds": 72000,
@@ -1525,6 +1577,62 @@ window.OREFARER_DATA = {
       "fuel_cartridge_pct_per_min": 0
     },
     {
+      "name": "T4 Liquid Hydrogen Veyran Steel Laser",
+      "faction": "Veyra",
+      "base_seconds": 144000,
+      "base_fee_c": 2400,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Iron Laser Head": 3,
+        "Carbon Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Veyran Steel Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Steel at 0.2588 m³/s using two deposits on the same asteroid. Requires Mining level 1. Primary material: Iron (98%). Secondary material: Carbon (2%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Unrefined Steel",
+      "targets": [
+        "Unrefined Steel"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.25875,
+      "fuel_cartridge_pct_per_min": 10
+    },
+    {
+      "name": "T4 Nuclear Veyran Steel Laser",
+      "faction": "Veyra",
+      "base_seconds": 216000,
+      "base_fee_c": 3600,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Iron Laser Head": 3,
+        "Carbon Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Veyran Steel Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Steel at 0.2925 m³/s using two deposits on the same asteroid. Requires Mining level 1. Primary material: Iron (98%). Secondary material: Carbon (2%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Unrefined Steel",
+      "targets": [
+        "Unrefined Steel"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.29250000000000004,
+      "fuel_cartridge_pct_per_min": 20
+    },
+    {
       "name": "Veyran Titanium Steel Laser",
       "faction": "Veyra",
       "base_seconds": 86400,
@@ -1547,6 +1655,58 @@ window.OREFARER_DATA = {
       "variant": "Standard",
       "mining_rate_m3_s": 0.2,
       "fuel_cartridge_pct_per_min": 0
+    },
+    {
+      "name": "Liquid Hydrogen Veyran Titanium Steel Laser",
+      "faction": "Veyra",
+      "base_seconds": 172800,
+      "base_fee_c": 2880,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Iron Laser Head": 3,
+        "Titanium Laser Head": 3,
+        "Pressure Vessel": 8,
+        "Veyran Titanium Steel Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Titanium Steel at 0.23 m³/s using two deposits on the same asteroid. Requires Mining level 1. Primary material: Iron (95%). Secondary material: Titanium (5%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 7.5% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 3,
+      "ore": "Unrefined Titanium Steel",
+      "targets": [
+        "Unrefined Titanium Steel"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.22999999999999998,
+      "fuel_cartridge_pct_per_min": 7.5
+    },
+    {
+      "name": "Nuclear Veyran Titanium Steel Laser",
+      "faction": "Veyra",
+      "base_seconds": 259200,
+      "base_fee_c": 4320,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Iron Laser Head": 3,
+        "Titanium Laser Head": 3,
+        "Pressure Vessel": 8,
+        "Veyran Titanium Steel Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Titanium Steel at 0.26 m³/s using two deposits on the same asteroid. Requires Mining level 1. Primary material: Iron (95%). Secondary material: Titanium (5%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 15% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 3,
+      "ore": "Unrefined Titanium Steel",
+      "targets": [
+        "Unrefined Titanium Steel"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.26,
+      "fuel_cartridge_pct_per_min": 15
     },
     {
       "name": "T4 Veyran Titanium Steel Laser",
@@ -1576,6 +1736,62 @@ window.OREFARER_DATA = {
       "fuel_cartridge_pct_per_min": 0
     },
     {
+      "name": "T4 Liquid Hydrogen Veyran Titanium Steel Laser",
+      "faction": "Veyra",
+      "base_seconds": 216000,
+      "base_fee_c": 3600,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Iron Laser Head": 3,
+        "Titanium Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 8,
+        "T4 Veyran Titanium Steel Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Titanium Steel at 0.2588 m³/s using two deposits on the same asteroid. Requires Mining level 1. Primary material: Iron (95%). Secondary material: Titanium (5%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Unrefined Titanium Steel",
+      "targets": [
+        "Unrefined Titanium Steel"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.25875,
+      "fuel_cartridge_pct_per_min": 10
+    },
+    {
+      "name": "T4 Nuclear Veyran Titanium Steel Laser",
+      "faction": "Veyra",
+      "base_seconds": 324000,
+      "base_fee_c": 5400,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Iron Laser Head": 3,
+        "Titanium Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 8,
+        "T4 Veyran Titanium Steel Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Titanium Steel at 0.2925 m³/s using two deposits on the same asteroid. Requires Mining level 1. Primary material: Iron (95%). Secondary material: Titanium (5%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Unrefined Titanium Steel",
+      "targets": [
+        "Unrefined Titanium Steel"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.29250000000000004,
+      "fuel_cartridge_pct_per_min": 20
+    },
+    {
       "name": "Veyran Bronze Laser",
       "faction": "Veyra",
       "base_seconds": 57600,
@@ -1598,6 +1814,58 @@ window.OREFARER_DATA = {
       "variant": "Standard",
       "mining_rate_m3_s": 0.2,
       "fuel_cartridge_pct_per_min": 0
+    },
+    {
+      "name": "Liquid Hydrogen Veyran Bronze Laser",
+      "faction": "Veyra",
+      "base_seconds": 115200,
+      "base_fee_c": 1920,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Copper Laser Head": 3,
+        "Tin Laser Head": 3,
+        "Pressure Vessel": 6,
+        "Veyran Bronze Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Bronze at 0.23 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Copper (88%). Secondary material: Tin (12%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 7.5% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 3,
+      "ore": "Unrefined Bronze",
+      "targets": [
+        "Unrefined Bronze"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.22999999999999998,
+      "fuel_cartridge_pct_per_min": 7.5
+    },
+    {
+      "name": "Nuclear Veyran Bronze Laser",
+      "faction": "Veyra",
+      "base_seconds": 172800,
+      "base_fee_c": 2880,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Copper Laser Head": 3,
+        "Tin Laser Head": 3,
+        "Pressure Vessel": 6,
+        "Veyran Bronze Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Bronze at 0.26 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Copper (88%). Secondary material: Tin (12%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 15% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 3,
+      "ore": "Unrefined Bronze",
+      "targets": [
+        "Unrefined Bronze"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.26,
+      "fuel_cartridge_pct_per_min": 15
     },
     {
       "name": "T4 Veyran Bronze Laser",
@@ -1627,6 +1895,62 @@ window.OREFARER_DATA = {
       "fuel_cartridge_pct_per_min": 0
     },
     {
+      "name": "T4 Liquid Hydrogen Veyran Bronze Laser",
+      "faction": "Veyra",
+      "base_seconds": 144000,
+      "base_fee_c": 2400,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Copper Laser Head": 3,
+        "Tin Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Veyran Bronze Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Bronze at 0.2588 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Copper (88%). Secondary material: Tin (12%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Unrefined Bronze",
+      "targets": [
+        "Unrefined Bronze"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.25875,
+      "fuel_cartridge_pct_per_min": 10
+    },
+    {
+      "name": "T4 Nuclear Veyran Bronze Laser",
+      "faction": "Veyra",
+      "base_seconds": 216000,
+      "base_fee_c": 3600,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Copper Laser Head": 3,
+        "Tin Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Veyran Bronze Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Bronze at 0.2925 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Copper (88%). Secondary material: Tin (12%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Unrefined Bronze",
+      "targets": [
+        "Unrefined Bronze"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.29250000000000004,
+      "fuel_cartridge_pct_per_min": 20
+    },
+    {
       "name": "Veyran Cupronickel Laser",
       "faction": "Veyra",
       "base_seconds": 57600,
@@ -1649,6 +1973,58 @@ window.OREFARER_DATA = {
       "variant": "Standard",
       "mining_rate_m3_s": 0.2,
       "fuel_cartridge_pct_per_min": 0
+    },
+    {
+      "name": "Liquid Hydrogen Veyran Cupronickel Laser",
+      "faction": "Veyra",
+      "base_seconds": 115200,
+      "base_fee_c": 1920,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Copper Laser Head": 3,
+        "Nickel Laser Head": 3,
+        "Pressure Vessel": 6,
+        "Veyran Cupronickel Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Cupronickel at 0.23 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Copper (75%). Secondary material: Nickel (25%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 7.5% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 3,
+      "ore": "Unrefined Cupronickel",
+      "targets": [
+        "Unrefined Cupronickel"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.22999999999999998,
+      "fuel_cartridge_pct_per_min": 7.5
+    },
+    {
+      "name": "Nuclear Veyran Cupronickel Laser",
+      "faction": "Veyra",
+      "base_seconds": 172800,
+      "base_fee_c": 2880,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Copper Laser Head": 3,
+        "Nickel Laser Head": 3,
+        "Pressure Vessel": 6,
+        "Veyran Cupronickel Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Cupronickel at 0.26 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Copper (75%). Secondary material: Nickel (25%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 15% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 3,
+      "ore": "Unrefined Cupronickel",
+      "targets": [
+        "Unrefined Cupronickel"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.26,
+      "fuel_cartridge_pct_per_min": 15
     },
     {
       "name": "T4 Veyran Cupronickel Laser",
@@ -1678,6 +2054,62 @@ window.OREFARER_DATA = {
       "fuel_cartridge_pct_per_min": 0
     },
     {
+      "name": "T4 Liquid Hydrogen Veyran Cupronickel Laser",
+      "faction": "Veyra",
+      "base_seconds": 144000,
+      "base_fee_c": 2400,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Copper Laser Head": 3,
+        "Nickel Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Veyran Cupronickel Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Cupronickel at 0.2588 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Copper (75%). Secondary material: Nickel (25%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Unrefined Cupronickel",
+      "targets": [
+        "Unrefined Cupronickel"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.25875,
+      "fuel_cartridge_pct_per_min": 10
+    },
+    {
+      "name": "T4 Nuclear Veyran Cupronickel Laser",
+      "faction": "Veyra",
+      "base_seconds": 216000,
+      "base_fee_c": 3600,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Copper Laser Head": 3,
+        "Nickel Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Veyran Cupronickel Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Cupronickel at 0.2925 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Copper (75%). Secondary material: Nickel (25%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Unrefined Cupronickel",
+      "targets": [
+        "Unrefined Cupronickel"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.29250000000000004,
+      "fuel_cartridge_pct_per_min": 20
+    },
+    {
       "name": "Veyran Invar Laser",
       "faction": "Veyra",
       "base_seconds": 86400,
@@ -1700,6 +2132,58 @@ window.OREFARER_DATA = {
       "variant": "Standard",
       "mining_rate_m3_s": 0.2,
       "fuel_cartridge_pct_per_min": 0
+    },
+    {
+      "name": "Liquid Hydrogen Veyran Invar Laser",
+      "faction": "Veyra",
+      "base_seconds": 172800,
+      "base_fee_c": 2880,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Iron Laser Head": 3,
+        "Nickel Laser Head": 3,
+        "Pressure Vessel": 8,
+        "Veyran Invar Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Invar at 0.23 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Iron (64%). Secondary material: Nickel (36%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 7.5% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 3,
+      "ore": "Unrefined Invar",
+      "targets": [
+        "Unrefined Invar"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.22999999999999998,
+      "fuel_cartridge_pct_per_min": 7.5
+    },
+    {
+      "name": "Nuclear Veyran Invar Laser",
+      "faction": "Veyra",
+      "base_seconds": 259200,
+      "base_fee_c": 4320,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Iron Laser Head": 3,
+        "Nickel Laser Head": 3,
+        "Pressure Vessel": 8,
+        "Veyran Invar Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Invar at 0.26 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Iron (64%). Secondary material: Nickel (36%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 15% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 3,
+      "ore": "Unrefined Invar",
+      "targets": [
+        "Unrefined Invar"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.26,
+      "fuel_cartridge_pct_per_min": 15
     },
     {
       "name": "T4 Veyran Invar Laser",
@@ -1729,6 +2213,62 @@ window.OREFARER_DATA = {
       "fuel_cartridge_pct_per_min": 0
     },
     {
+      "name": "T4 Liquid Hydrogen Veyran Invar Laser",
+      "faction": "Veyra",
+      "base_seconds": 216000,
+      "base_fee_c": 3600,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Iron Laser Head": 3,
+        "Nickel Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 8,
+        "T4 Veyran Invar Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Invar at 0.2588 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Iron (64%). Secondary material: Nickel (36%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Unrefined Invar",
+      "targets": [
+        "Unrefined Invar"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.25875,
+      "fuel_cartridge_pct_per_min": 10
+    },
+    {
+      "name": "T4 Nuclear Veyran Invar Laser",
+      "faction": "Veyra",
+      "base_seconds": 324000,
+      "base_fee_c": 5400,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Iron Laser Head": 3,
+        "Nickel Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 8,
+        "T4 Veyran Invar Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Invar at 0.2925 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Iron (64%). Secondary material: Nickel (36%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Unrefined Invar",
+      "targets": [
+        "Unrefined Invar"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.29250000000000004,
+      "fuel_cartridge_pct_per_min": 20
+    },
+    {
       "name": "Veyran Silicarb Laser",
       "faction": "Veyra",
       "base_seconds": 57600,
@@ -1751,6 +2291,58 @@ window.OREFARER_DATA = {
       "variant": "Standard",
       "mining_rate_m3_s": 0.2,
       "fuel_cartridge_pct_per_min": 0
+    },
+    {
+      "name": "Liquid Hydrogen Veyran Silicarb Laser",
+      "faction": "Veyra",
+      "base_seconds": 115200,
+      "base_fee_c": 1920,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Silicon Laser Head": 3,
+        "Carbon Laser Head": 3,
+        "Pressure Vessel": 6,
+        "Veyran Silicarb Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Silicarb at 0.23 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Silicon (70%). Secondary material: Carbon (30%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 7.5% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 3,
+      "ore": "Unrefined Silicarb",
+      "targets": [
+        "Unrefined Silicarb"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.22999999999999998,
+      "fuel_cartridge_pct_per_min": 7.5
+    },
+    {
+      "name": "Nuclear Veyran Silicarb Laser",
+      "faction": "Veyra",
+      "base_seconds": 172800,
+      "base_fee_c": 2880,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Silicon Laser Head": 3,
+        "Carbon Laser Head": 3,
+        "Pressure Vessel": 6,
+        "Veyran Silicarb Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Silicarb at 0.26 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Silicon (70%). Secondary material: Carbon (30%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 15% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 3,
+      "ore": "Unrefined Silicarb",
+      "targets": [
+        "Unrefined Silicarb"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.26,
+      "fuel_cartridge_pct_per_min": 15
     },
     {
       "name": "T4 Veyran Silicarb Laser",
@@ -1778,6 +2370,62 @@ window.OREFARER_DATA = {
       "variant": "Standard",
       "mining_rate_m3_s": 0.225,
       "fuel_cartridge_pct_per_min": 0
+    },
+    {
+      "name": "T4 Liquid Hydrogen Veyran Silicarb Laser",
+      "faction": "Veyra",
+      "base_seconds": 144000,
+      "base_fee_c": 2400,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Silicon Laser Head": 3,
+        "Carbon Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Veyran Silicarb Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Silicarb at 0.2588 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Silicon (70%). Secondary material: Carbon (30%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Unrefined Silicarb",
+      "targets": [
+        "Unrefined Silicarb"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.25875,
+      "fuel_cartridge_pct_per_min": 10
+    },
+    {
+      "name": "T4 Nuclear Veyran Silicarb Laser",
+      "faction": "Veyra",
+      "base_seconds": 216000,
+      "base_fee_c": 3600,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Silicon Laser Head": 3,
+        "Carbon Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Veyran Silicarb Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Silicarb at 0.2925 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Silicon (70%). Secondary material: Carbon (30%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Unrefined Silicarb",
+      "targets": [
+        "Unrefined Silicarb"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.29250000000000004,
+      "fuel_cartridge_pct_per_min": 20
     },
     {
       "name": "Iron Mining Laser",
@@ -3924,6 +4572,60 @@ window.OREFARER_DATA = {
       "fuel_cartridge_pct_per_min": 0
     },
     {
+      "name": "T4 Liquid Hydrogen Iron Mining Laser",
+      "base_seconds": 72000,
+      "base_fee_c": 1200,
+      "inputs_items": {
+        "Titanium Steel Frame": 3,
+        "Wiring Bundle": 3,
+        "Gold-plated Circuit Board": 3,
+        "Heat Sink": 3,
+        "Iron Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 3,
+        "T4 Iron Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Iron and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Iron",
+      "targets": [
+        "Iron",
+        "Ice"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.25875,
+      "fuel_cartridge_pct_per_min": 10
+    },
+    {
+      "name": "T4 Nuclear Iron Mining Laser",
+      "base_seconds": 108000,
+      "base_fee_c": 1800,
+      "inputs_items": {
+        "Titanium Steel Frame": 3,
+        "Wiring Bundle": 3,
+        "Gold-plated Circuit Board": 3,
+        "Heat Sink": 3,
+        "Iron Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 3,
+        "T4 Iron Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Iron and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Iron",
+      "targets": [
+        "Iron",
+        "Ice"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.29250000000000004,
+      "fuel_cartridge_pct_per_min": 20
+    },
+    {
       "name": "T4 Copper Mining Laser",
       "base_seconds": 45000,
       "base_fee_c": 750,
@@ -3948,6 +4650,60 @@ window.OREFARER_DATA = {
       "variant": "Standard",
       "mining_rate_m3_s": 0.225,
       "fuel_cartridge_pct_per_min": 0
+    },
+    {
+      "name": "T4 Liquid Hydrogen Copper Mining Laser",
+      "base_seconds": 90000,
+      "base_fee_c": 1500,
+      "inputs_items": {
+        "Titanium Steel Frame": 4,
+        "Wiring Bundle": 4,
+        "Gold-plated Circuit Board": 4,
+        "Heat Sink": 4,
+        "Copper Laser Head": 4,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 4,
+        "T4 Copper Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Copper and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Copper",
+      "targets": [
+        "Copper",
+        "Ice"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.25875,
+      "fuel_cartridge_pct_per_min": 10
+    },
+    {
+      "name": "T4 Nuclear Copper Mining Laser",
+      "base_seconds": 135000,
+      "base_fee_c": 2250,
+      "inputs_items": {
+        "Titanium Steel Frame": 4,
+        "Wiring Bundle": 4,
+        "Gold-plated Circuit Board": 4,
+        "Heat Sink": 4,
+        "Copper Laser Head": 4,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 4,
+        "T4 Copper Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Copper and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Copper",
+      "targets": [
+        "Copper",
+        "Ice"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.29250000000000004,
+      "fuel_cartridge_pct_per_min": 20
     },
     {
       "name": "T4 Silicon Mining Laser",
@@ -3976,6 +4732,60 @@ window.OREFARER_DATA = {
       "fuel_cartridge_pct_per_min": 0
     },
     {
+      "name": "T4 Liquid Hydrogen Silicon Mining Laser",
+      "base_seconds": 108000,
+      "base_fee_c": 1800,
+      "inputs_items": {
+        "Titanium Steel Frame": 5,
+        "Wiring Bundle": 5,
+        "Gold-plated Circuit Board": 5,
+        "Heat Sink": 5,
+        "Silicon Laser Head": 5,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 5,
+        "T4 Silicon Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Silicon and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Silicon",
+      "targets": [
+        "Silicon",
+        "Ice"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.25875,
+      "fuel_cartridge_pct_per_min": 10
+    },
+    {
+      "name": "T4 Nuclear Silicon Mining Laser",
+      "base_seconds": 162000,
+      "base_fee_c": 2700,
+      "inputs_items": {
+        "Titanium Steel Frame": 5,
+        "Wiring Bundle": 5,
+        "Gold-plated Circuit Board": 5,
+        "Heat Sink": 5,
+        "Silicon Laser Head": 5,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 5,
+        "T4 Silicon Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Silicon and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Silicon",
+      "targets": [
+        "Silicon",
+        "Ice"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.29250000000000004,
+      "fuel_cartridge_pct_per_min": 20
+    },
+    {
       "name": "T4 Carbon Mining Laser",
       "base_seconds": 54000,
       "base_fee_c": 900,
@@ -4000,6 +4810,60 @@ window.OREFARER_DATA = {
       "variant": "Standard",
       "mining_rate_m3_s": 0.225,
       "fuel_cartridge_pct_per_min": 0
+    },
+    {
+      "name": "T4 Liquid Hydrogen Carbon Mining Laser",
+      "base_seconds": 108000,
+      "base_fee_c": 1800,
+      "inputs_items": {
+        "Titanium Steel Frame": 5,
+        "Wiring Bundle": 5,
+        "Gold-plated Circuit Board": 5,
+        "Heat Sink": 5,
+        "Carbon Laser Head": 5,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 5,
+        "T4 Carbon Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Carbon and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Carbon",
+      "targets": [
+        "Carbon",
+        "Ice"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.25875,
+      "fuel_cartridge_pct_per_min": 10
+    },
+    {
+      "name": "T4 Nuclear Carbon Mining Laser",
+      "base_seconds": 162000,
+      "base_fee_c": 2700,
+      "inputs_items": {
+        "Titanium Steel Frame": 5,
+        "Wiring Bundle": 5,
+        "Gold-plated Circuit Board": 5,
+        "Heat Sink": 5,
+        "Carbon Laser Head": 5,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 5,
+        "T4 Carbon Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Carbon and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Carbon",
+      "targets": [
+        "Carbon",
+        "Ice"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.29250000000000004,
+      "fuel_cartridge_pct_per_min": 20
     },
     {
       "name": "T4 Titanium Mining Laser",
@@ -4028,6 +4892,60 @@ window.OREFARER_DATA = {
       "fuel_cartridge_pct_per_min": 0
     },
     {
+      "name": "T4 Liquid Hydrogen Titanium Mining Laser",
+      "base_seconds": 144000,
+      "base_fee_c": 2400,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Titanium Laser Head": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Titanium Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Titanium and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Titanium",
+      "targets": [
+        "Titanium",
+        "Ice"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.25875,
+      "fuel_cartridge_pct_per_min": 10
+    },
+    {
+      "name": "T4 Nuclear Titanium Mining Laser",
+      "base_seconds": 216000,
+      "base_fee_c": 3600,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Titanium Laser Head": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Titanium Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Titanium and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Titanium",
+      "targets": [
+        "Titanium",
+        "Ice"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.29250000000000004,
+      "fuel_cartridge_pct_per_min": 20
+    },
+    {
       "name": "T4 Silver Mining Laser",
       "base_seconds": 90000,
       "base_fee_c": 1500,
@@ -4052,6 +4970,60 @@ window.OREFARER_DATA = {
       "variant": "Standard",
       "mining_rate_m3_s": 0.225,
       "fuel_cartridge_pct_per_min": 0
+    },
+    {
+      "name": "T4 Liquid Hydrogen Silver Mining Laser",
+      "base_seconds": 180000,
+      "base_fee_c": 3000,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Silver Laser Head": 8,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 8,
+        "T4 Silver Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Silver and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Silver",
+      "targets": [
+        "Silver",
+        "Ice"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.25875,
+      "fuel_cartridge_pct_per_min": 10
+    },
+    {
+      "name": "T4 Nuclear Silver Mining Laser",
+      "base_seconds": 270000,
+      "base_fee_c": 4500,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Silver Laser Head": 8,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 8,
+        "T4 Silver Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Silver and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Silver",
+      "targets": [
+        "Silver",
+        "Ice"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.29250000000000004,
+      "fuel_cartridge_pct_per_min": 20
     },
     {
       "name": "T4 Gold Mining Laser",
@@ -4080,6 +5052,60 @@ window.OREFARER_DATA = {
       "fuel_cartridge_pct_per_min": 0
     },
     {
+      "name": "T4 Liquid Hydrogen Gold Mining Laser",
+      "base_seconds": 180000,
+      "base_fee_c": 3000,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Gold Laser Head": 8,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 8,
+        "T4 Gold Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Gold and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Gold",
+      "targets": [
+        "Gold",
+        "Ice"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.25875,
+      "fuel_cartridge_pct_per_min": 10
+    },
+    {
+      "name": "T4 Nuclear Gold Mining Laser",
+      "base_seconds": 270000,
+      "base_fee_c": 4500,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Gold Laser Head": 8,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 8,
+        "T4 Gold Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Gold and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Gold",
+      "targets": [
+        "Gold",
+        "Ice"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.29250000000000004,
+      "fuel_cartridge_pct_per_min": 20
+    },
+    {
       "name": "T4 Uranium Mining Laser",
       "base_seconds": 108000,
       "base_fee_c": 1800,
@@ -4104,6 +5130,60 @@ window.OREFARER_DATA = {
       "variant": "Standard",
       "mining_rate_m3_s": 0.225,
       "fuel_cartridge_pct_per_min": 0
+    },
+    {
+      "name": "T4 Liquid Hydrogen Uranium Mining Laser",
+      "base_seconds": 216000,
+      "base_fee_c": 3600,
+      "inputs_items": {
+        "Titanium Steel Frame": 9,
+        "Wiring Bundle": 9,
+        "Gold-plated Circuit Board": 9,
+        "Heat Sink": 9,
+        "Uranium Laser Head": 9,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 9,
+        "T4 Uranium Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Uranium and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Uranium",
+      "targets": [
+        "Uranium",
+        "Ice"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.25875,
+      "fuel_cartridge_pct_per_min": 10
+    },
+    {
+      "name": "T4 Nuclear Uranium Mining Laser",
+      "base_seconds": 324000,
+      "base_fee_c": 5400,
+      "inputs_items": {
+        "Titanium Steel Frame": 9,
+        "Wiring Bundle": 9,
+        "Gold-plated Circuit Board": 9,
+        "Heat Sink": 9,
+        "Uranium Laser Head": 9,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 9,
+        "T4 Uranium Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Uranium and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Uranium",
+      "targets": [
+        "Uranium",
+        "Ice"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.29250000000000004,
+      "fuel_cartridge_pct_per_min": 20
     },
     {
       "name": "T4 Tin Mining Laser",
@@ -4132,6 +5212,60 @@ window.OREFARER_DATA = {
       "fuel_cartridge_pct_per_min": 0
     },
     {
+      "name": "T4 Liquid Hydrogen Tin Mining Laser",
+      "base_seconds": 126000,
+      "base_fee_c": 2100,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Tin Laser Head": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Tin Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Tin and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Tin",
+      "targets": [
+        "Tin",
+        "Ice"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.25875,
+      "fuel_cartridge_pct_per_min": 10
+    },
+    {
+      "name": "T4 Nuclear Tin Mining Laser",
+      "base_seconds": 189000,
+      "base_fee_c": 3150,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Tin Laser Head": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Tin Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Tin and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Tin",
+      "targets": [
+        "Tin",
+        "Ice"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.29250000000000004,
+      "fuel_cartridge_pct_per_min": 20
+    },
+    {
       "name": "T4 Nickel Mining Laser",
       "base_seconds": 72000,
       "base_fee_c": 1200,
@@ -4156,6 +5290,60 @@ window.OREFARER_DATA = {
       "variant": "Standard",
       "mining_rate_m3_s": 0.225,
       "fuel_cartridge_pct_per_min": 0
+    },
+    {
+      "name": "T4 Liquid Hydrogen Nickel Mining Laser",
+      "base_seconds": 144000,
+      "base_fee_c": 2400,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Nickel Laser Head": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Nickel Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Nickel and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Nickel",
+      "targets": [
+        "Nickel",
+        "Ice"
+      ],
+      "variant": "fuel",
+      "mining_rate_m3_s": 0.25875,
+      "fuel_cartridge_pct_per_min": 10
+    },
+    {
+      "name": "T4 Nuclear Nickel Mining Laser",
+      "base_seconds": 216000,
+      "base_fee_c": 3600,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Nickel Laser Head": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Nickel Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Nickel and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers",
+      "tier": 4,
+      "ore": "Nickel",
+      "targets": [
+        "Nickel",
+        "Ice"
+      ],
+      "variant": "nuclear",
+      "mining_rate_m3_s": 0.29250000000000004,
+      "fuel_cartridge_pct_per_min": 20
     }
   ],
   "engines": [
@@ -5247,6 +6435,42 @@ window.OREFARER_DATA = {
       "category": "Mining lasers"
     },
     {
+      "name": "Liquid Hydrogen Veyran Steel Laser",
+      "faction": "Veyra",
+      "base_seconds": 115200,
+      "base_fee_c": 1920,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Iron Laser Head": 3,
+        "Carbon Laser Head": 3,
+        "Pressure Vessel": 6,
+        "Veyran Steel Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Steel at 0.23 m³/s using two deposits on the same asteroid. Requires Mining level 1. Primary material: Iron (98%). Secondary material: Carbon (2%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 7.5% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "Nuclear Veyran Steel Laser",
+      "faction": "Veyra",
+      "base_seconds": 172800,
+      "base_fee_c": 2880,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Iron Laser Head": 3,
+        "Carbon Laser Head": 3,
+        "Pressure Vessel": 6,
+        "Veyran Steel Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Steel at 0.26 m³/s using two deposits on the same asteroid. Requires Mining level 1. Primary material: Iron (98%). Secondary material: Carbon (2%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 15% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
       "name": "Veyran Titanium Steel Laser",
       "faction": "Veyra",
       "base_seconds": 86400,
@@ -5260,6 +6484,42 @@ window.OREFARER_DATA = {
         "Titanium Laser Head": 3
       },
       "description": "T3 mining laser. Mines Unrefined Titanium Steel at 0.2 m³/s using two deposits on the same asteroid. Requires Mining level 1. Primary material: Iron (95%). Secondary material: Titanium (5%). Alloy quality is lower when either deposit’s yield differs from its expected percentage.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "Liquid Hydrogen Veyran Titanium Steel Laser",
+      "faction": "Veyra",
+      "base_seconds": 172800,
+      "base_fee_c": 2880,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Iron Laser Head": 3,
+        "Titanium Laser Head": 3,
+        "Pressure Vessel": 8,
+        "Veyran Titanium Steel Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Titanium Steel at 0.23 m³/s using two deposits on the same asteroid. Requires Mining level 1. Primary material: Iron (95%). Secondary material: Titanium (5%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 7.5% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "Nuclear Veyran Titanium Steel Laser",
+      "faction": "Veyra",
+      "base_seconds": 259200,
+      "base_fee_c": 4320,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Iron Laser Head": 3,
+        "Titanium Laser Head": 3,
+        "Pressure Vessel": 8,
+        "Veyran Titanium Steel Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Titanium Steel at 0.26 m³/s using two deposits on the same asteroid. Requires Mining level 1. Primary material: Iron (95%). Secondary material: Titanium (5%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 15% of one cartridge per minute while mining; stops when fuel runs out.",
       "category": "Mining lasers"
     },
     {
@@ -5279,6 +6539,42 @@ window.OREFARER_DATA = {
       "category": "Mining lasers"
     },
     {
+      "name": "Liquid Hydrogen Veyran Bronze Laser",
+      "faction": "Veyra",
+      "base_seconds": 115200,
+      "base_fee_c": 1920,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Copper Laser Head": 3,
+        "Tin Laser Head": 3,
+        "Pressure Vessel": 6,
+        "Veyran Bronze Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Bronze at 0.23 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Copper (88%). Secondary material: Tin (12%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 7.5% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "Nuclear Veyran Bronze Laser",
+      "faction": "Veyra",
+      "base_seconds": 172800,
+      "base_fee_c": 2880,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Copper Laser Head": 3,
+        "Tin Laser Head": 3,
+        "Pressure Vessel": 6,
+        "Veyran Bronze Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Bronze at 0.26 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Copper (88%). Secondary material: Tin (12%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 15% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
       "name": "Veyran Cupronickel Laser",
       "faction": "Veyra",
       "base_seconds": 57600,
@@ -5292,6 +6588,42 @@ window.OREFARER_DATA = {
         "Nickel Laser Head": 3
       },
       "description": "T3 mining laser. Mines Unrefined Cupronickel at 0.2 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Copper (75%). Secondary material: Nickel (25%). Alloy quality is lower when either deposit’s yield differs from its expected percentage.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "Liquid Hydrogen Veyran Cupronickel Laser",
+      "faction": "Veyra",
+      "base_seconds": 115200,
+      "base_fee_c": 1920,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Copper Laser Head": 3,
+        "Nickel Laser Head": 3,
+        "Pressure Vessel": 6,
+        "Veyran Cupronickel Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Cupronickel at 0.23 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Copper (75%). Secondary material: Nickel (25%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 7.5% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "Nuclear Veyran Cupronickel Laser",
+      "faction": "Veyra",
+      "base_seconds": 172800,
+      "base_fee_c": 2880,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Copper Laser Head": 3,
+        "Nickel Laser Head": 3,
+        "Pressure Vessel": 6,
+        "Veyran Cupronickel Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Cupronickel at 0.26 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Copper (75%). Secondary material: Nickel (25%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 15% of one cartridge per minute while mining; stops when fuel runs out.",
       "category": "Mining lasers"
     },
     {
@@ -5311,6 +6643,42 @@ window.OREFARER_DATA = {
       "category": "Mining lasers"
     },
     {
+      "name": "Liquid Hydrogen Veyran Invar Laser",
+      "faction": "Veyra",
+      "base_seconds": 172800,
+      "base_fee_c": 2880,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Iron Laser Head": 3,
+        "Nickel Laser Head": 3,
+        "Pressure Vessel": 8,
+        "Veyran Invar Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Invar at 0.23 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Iron (64%). Secondary material: Nickel (36%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 7.5% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "Nuclear Veyran Invar Laser",
+      "faction": "Veyra",
+      "base_seconds": 259200,
+      "base_fee_c": 4320,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Iron Laser Head": 3,
+        "Nickel Laser Head": 3,
+        "Pressure Vessel": 8,
+        "Veyran Invar Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Invar at 0.26 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Iron (64%). Secondary material: Nickel (36%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 15% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
       "name": "Veyran Silicarb Laser",
       "faction": "Veyra",
       "base_seconds": 57600,
@@ -5324,6 +6692,42 @@ window.OREFARER_DATA = {
         "Carbon Laser Head": 3
       },
       "description": "T3 mining laser. Mines Unrefined Silicarb at 0.2 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Silicon (70%). Secondary material: Carbon (30%). Alloy quality is lower when either deposit’s yield differs from its expected percentage.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "Liquid Hydrogen Veyran Silicarb Laser",
+      "faction": "Veyra",
+      "base_seconds": 115200,
+      "base_fee_c": 1920,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Silicon Laser Head": 3,
+        "Carbon Laser Head": 3,
+        "Pressure Vessel": 6,
+        "Veyran Silicarb Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Silicarb at 0.23 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Silicon (70%). Secondary material: Carbon (30%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 7.5% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "Nuclear Veyran Silicarb Laser",
+      "faction": "Veyra",
+      "base_seconds": 172800,
+      "base_fee_c": 2880,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Silicon Laser Head": 3,
+        "Carbon Laser Head": 3,
+        "Pressure Vessel": 6,
+        "Veyran Silicarb Laser": 1
+      },
+      "description": "T3 mining laser. Mines Unrefined Silicarb at 0.26 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Silicon (70%). Secondary material: Carbon (30%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 15% of one cartridge per minute while mining; stops when fuel runs out.",
       "category": "Mining lasers"
     },
     {
@@ -7254,6 +8658,46 @@ window.OREFARER_DATA = {
       "category": "Mining lasers"
     },
     {
+      "name": "T4 Liquid Hydrogen Veyran Steel Laser",
+      "faction": "Veyra",
+      "base_seconds": 144000,
+      "base_fee_c": 2400,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Iron Laser Head": 3,
+        "Carbon Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Veyran Steel Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Steel at 0.2588 m³/s using two deposits on the same asteroid. Requires Mining level 1. Primary material: Iron (98%). Secondary material: Carbon (2%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Nuclear Veyran Steel Laser",
+      "faction": "Veyra",
+      "base_seconds": 216000,
+      "base_fee_c": 3600,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Iron Laser Head": 3,
+        "Carbon Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Veyran Steel Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Steel at 0.2925 m³/s using two deposits on the same asteroid. Requires Mining level 1. Primary material: Iron (98%). Secondary material: Carbon (2%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
       "name": "T4 Veyran Titanium Steel Laser",
       "faction": "Veyra",
       "base_seconds": 108000,
@@ -7270,6 +8714,46 @@ window.OREFARER_DATA = {
         "Veyran Titanium Steel Laser": 1
       },
       "description": "T4 mining laser. Mines Unrefined Titanium Steel at 0.225 m³/s using two deposits on the same asteroid. Requires Mining level 1. Primary material: Iron (95%). Secondary material: Titanium (5%). Alloy quality is lower when either deposit’s yield differs from its expected percentage.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Liquid Hydrogen Veyran Titanium Steel Laser",
+      "faction": "Veyra",
+      "base_seconds": 216000,
+      "base_fee_c": 3600,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Iron Laser Head": 3,
+        "Titanium Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 8,
+        "T4 Veyran Titanium Steel Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Titanium Steel at 0.2588 m³/s using two deposits on the same asteroid. Requires Mining level 1. Primary material: Iron (95%). Secondary material: Titanium (5%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Nuclear Veyran Titanium Steel Laser",
+      "faction": "Veyra",
+      "base_seconds": 324000,
+      "base_fee_c": 5400,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Iron Laser Head": 3,
+        "Titanium Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 8,
+        "T4 Veyran Titanium Steel Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Titanium Steel at 0.2925 m³/s using two deposits on the same asteroid. Requires Mining level 1. Primary material: Iron (95%). Secondary material: Titanium (5%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
       "category": "Mining lasers"
     },
     {
@@ -7292,6 +8776,46 @@ window.OREFARER_DATA = {
       "category": "Mining lasers"
     },
     {
+      "name": "T4 Liquid Hydrogen Veyran Bronze Laser",
+      "faction": "Veyra",
+      "base_seconds": 144000,
+      "base_fee_c": 2400,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Copper Laser Head": 3,
+        "Tin Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Veyran Bronze Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Bronze at 0.2588 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Copper (88%). Secondary material: Tin (12%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Nuclear Veyran Bronze Laser",
+      "faction": "Veyra",
+      "base_seconds": 216000,
+      "base_fee_c": 3600,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Copper Laser Head": 3,
+        "Tin Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Veyran Bronze Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Bronze at 0.2925 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Copper (88%). Secondary material: Tin (12%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
       "name": "T4 Veyran Cupronickel Laser",
       "faction": "Veyra",
       "base_seconds": 72000,
@@ -7308,6 +8832,46 @@ window.OREFARER_DATA = {
         "Veyran Cupronickel Laser": 1
       },
       "description": "T4 mining laser. Mines Unrefined Cupronickel at 0.225 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Copper (75%). Secondary material: Nickel (25%). Alloy quality is lower when either deposit’s yield differs from its expected percentage.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Liquid Hydrogen Veyran Cupronickel Laser",
+      "faction": "Veyra",
+      "base_seconds": 144000,
+      "base_fee_c": 2400,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Copper Laser Head": 3,
+        "Nickel Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Veyran Cupronickel Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Cupronickel at 0.2588 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Copper (75%). Secondary material: Nickel (25%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Nuclear Veyran Cupronickel Laser",
+      "faction": "Veyra",
+      "base_seconds": 216000,
+      "base_fee_c": 3600,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Copper Laser Head": 3,
+        "Nickel Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Veyran Cupronickel Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Cupronickel at 0.2925 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Copper (75%). Secondary material: Nickel (25%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
       "category": "Mining lasers"
     },
     {
@@ -7330,6 +8894,46 @@ window.OREFARER_DATA = {
       "category": "Mining lasers"
     },
     {
+      "name": "T4 Liquid Hydrogen Veyran Invar Laser",
+      "faction": "Veyra",
+      "base_seconds": 216000,
+      "base_fee_c": 3600,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Iron Laser Head": 3,
+        "Nickel Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 8,
+        "T4 Veyran Invar Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Invar at 0.2588 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Iron (64%). Secondary material: Nickel (36%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Nuclear Veyran Invar Laser",
+      "faction": "Veyra",
+      "base_seconds": 324000,
+      "base_fee_c": 5400,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Iron Laser Head": 3,
+        "Nickel Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 8,
+        "T4 Veyran Invar Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Invar at 0.2925 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Iron (64%). Secondary material: Nickel (36%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
       "name": "T4 Veyran Silicarb Laser",
       "faction": "Veyra",
       "base_seconds": 72000,
@@ -7346,6 +8950,46 @@ window.OREFARER_DATA = {
         "Veyran Silicarb Laser": 1
       },
       "description": "T4 mining laser. Mines Unrefined Silicarb at 0.225 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Silicon (70%). Secondary material: Carbon (30%). Alloy quality is lower when either deposit’s yield differs from its expected percentage.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Liquid Hydrogen Veyran Silicarb Laser",
+      "faction": "Veyra",
+      "base_seconds": 144000,
+      "base_fee_c": 2400,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Silicon Laser Head": 3,
+        "Carbon Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Veyran Silicarb Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Silicarb at 0.2588 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Silicon (70%). Secondary material: Carbon (30%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Nuclear Veyran Silicarb Laser",
+      "faction": "Veyra",
+      "base_seconds": 216000,
+      "base_fee_c": 3600,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Silicon Laser Head": 3,
+        "Carbon Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Veyran Silicarb Laser": 1
+      },
+      "description": "T4 mining laser. Mines Unrefined Silicarb at 0.2925 m³/s using two deposits on the same asteroid. Requires Mining level 20. Primary material: Silicon (70%). Secondary material: Carbon (30%). Alloy quality is lower when either deposit’s yield differs from its expected percentage. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
       "category": "Mining lasers"
     },
     {
@@ -7366,6 +9010,42 @@ window.OREFARER_DATA = {
       "category": "Mining lasers"
     },
     {
+      "name": "T4 Liquid Hydrogen Iron Mining Laser",
+      "base_seconds": 72000,
+      "base_fee_c": 1200,
+      "inputs_items": {
+        "Titanium Steel Frame": 3,
+        "Wiring Bundle": 3,
+        "Gold-plated Circuit Board": 3,
+        "Heat Sink": 3,
+        "Iron Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 3,
+        "T4 Iron Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Iron and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Nuclear Iron Mining Laser",
+      "base_seconds": 108000,
+      "base_fee_c": 1800,
+      "inputs_items": {
+        "Titanium Steel Frame": 3,
+        "Wiring Bundle": 3,
+        "Gold-plated Circuit Board": 3,
+        "Heat Sink": 3,
+        "Iron Laser Head": 3,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 3,
+        "T4 Iron Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Iron and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
       "name": "T4 Copper Mining Laser",
       "base_seconds": 45000,
       "base_fee_c": 750,
@@ -7380,6 +9060,42 @@ window.OREFARER_DATA = {
         "T3 Copper Mining Laser": 1
       },
       "description": "T4 mining laser · Mines Copper and Ice at 0.225 m³/s. Requires a T4 or higher ship.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Liquid Hydrogen Copper Mining Laser",
+      "base_seconds": 90000,
+      "base_fee_c": 1500,
+      "inputs_items": {
+        "Titanium Steel Frame": 4,
+        "Wiring Bundle": 4,
+        "Gold-plated Circuit Board": 4,
+        "Heat Sink": 4,
+        "Copper Laser Head": 4,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 4,
+        "T4 Copper Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Copper and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Nuclear Copper Mining Laser",
+      "base_seconds": 135000,
+      "base_fee_c": 2250,
+      "inputs_items": {
+        "Titanium Steel Frame": 4,
+        "Wiring Bundle": 4,
+        "Gold-plated Circuit Board": 4,
+        "Heat Sink": 4,
+        "Copper Laser Head": 4,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 4,
+        "T4 Copper Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Copper and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
       "category": "Mining lasers"
     },
     {
@@ -7400,6 +9116,42 @@ window.OREFARER_DATA = {
       "category": "Mining lasers"
     },
     {
+      "name": "T4 Liquid Hydrogen Silicon Mining Laser",
+      "base_seconds": 108000,
+      "base_fee_c": 1800,
+      "inputs_items": {
+        "Titanium Steel Frame": 5,
+        "Wiring Bundle": 5,
+        "Gold-plated Circuit Board": 5,
+        "Heat Sink": 5,
+        "Silicon Laser Head": 5,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 5,
+        "T4 Silicon Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Silicon and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Nuclear Silicon Mining Laser",
+      "base_seconds": 162000,
+      "base_fee_c": 2700,
+      "inputs_items": {
+        "Titanium Steel Frame": 5,
+        "Wiring Bundle": 5,
+        "Gold-plated Circuit Board": 5,
+        "Heat Sink": 5,
+        "Silicon Laser Head": 5,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 5,
+        "T4 Silicon Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Silicon and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
       "name": "T4 Carbon Mining Laser",
       "base_seconds": 54000,
       "base_fee_c": 900,
@@ -7414,6 +9166,42 @@ window.OREFARER_DATA = {
         "T3 Carbon Mining Laser": 1
       },
       "description": "T4 mining laser · Mines Carbon and Ice at 0.225 m³/s. Requires a T4 or higher ship.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Liquid Hydrogen Carbon Mining Laser",
+      "base_seconds": 108000,
+      "base_fee_c": 1800,
+      "inputs_items": {
+        "Titanium Steel Frame": 5,
+        "Wiring Bundle": 5,
+        "Gold-plated Circuit Board": 5,
+        "Heat Sink": 5,
+        "Carbon Laser Head": 5,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 5,
+        "T4 Carbon Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Carbon and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Nuclear Carbon Mining Laser",
+      "base_seconds": 162000,
+      "base_fee_c": 2700,
+      "inputs_items": {
+        "Titanium Steel Frame": 5,
+        "Wiring Bundle": 5,
+        "Gold-plated Circuit Board": 5,
+        "Heat Sink": 5,
+        "Carbon Laser Head": 5,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 5,
+        "T4 Carbon Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Carbon and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
       "category": "Mining lasers"
     },
     {
@@ -7434,6 +9222,42 @@ window.OREFARER_DATA = {
       "category": "Mining lasers"
     },
     {
+      "name": "T4 Liquid Hydrogen Titanium Mining Laser",
+      "base_seconds": 144000,
+      "base_fee_c": 2400,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Titanium Laser Head": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Titanium Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Titanium and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Nuclear Titanium Mining Laser",
+      "base_seconds": 216000,
+      "base_fee_c": 3600,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Titanium Laser Head": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Titanium Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Titanium and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
       "name": "T4 Silver Mining Laser",
       "base_seconds": 90000,
       "base_fee_c": 1500,
@@ -7448,6 +9272,42 @@ window.OREFARER_DATA = {
         "T3 Silver Mining Laser": 1
       },
       "description": "T4 mining laser · Mines Silver and Ice at 0.225 m³/s. Requires a T4 or higher ship.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Liquid Hydrogen Silver Mining Laser",
+      "base_seconds": 180000,
+      "base_fee_c": 3000,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Silver Laser Head": 8,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 8,
+        "T4 Silver Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Silver and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Nuclear Silver Mining Laser",
+      "base_seconds": 270000,
+      "base_fee_c": 4500,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Silver Laser Head": 8,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 8,
+        "T4 Silver Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Silver and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
       "category": "Mining lasers"
     },
     {
@@ -7468,6 +9328,42 @@ window.OREFARER_DATA = {
       "category": "Mining lasers"
     },
     {
+      "name": "T4 Liquid Hydrogen Gold Mining Laser",
+      "base_seconds": 180000,
+      "base_fee_c": 3000,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Gold Laser Head": 8,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 8,
+        "T4 Gold Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Gold and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Nuclear Gold Mining Laser",
+      "base_seconds": 270000,
+      "base_fee_c": 4500,
+      "inputs_items": {
+        "Titanium Steel Frame": 8,
+        "Wiring Bundle": 8,
+        "Gold-plated Circuit Board": 8,
+        "Heat Sink": 8,
+        "Gold Laser Head": 8,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 8,
+        "T4 Gold Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Gold and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
       "name": "T4 Uranium Mining Laser",
       "base_seconds": 108000,
       "base_fee_c": 1800,
@@ -7482,6 +9378,42 @@ window.OREFARER_DATA = {
         "T3 Uranium Mining Laser": 1
       },
       "description": "T4 mining laser · Mines Uranium and Ice at 0.225 m³/s. Requires a T4 or higher ship.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Liquid Hydrogen Uranium Mining Laser",
+      "base_seconds": 216000,
+      "base_fee_c": 3600,
+      "inputs_items": {
+        "Titanium Steel Frame": 9,
+        "Wiring Bundle": 9,
+        "Gold-plated Circuit Board": 9,
+        "Heat Sink": 9,
+        "Uranium Laser Head": 9,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 9,
+        "T4 Uranium Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Uranium and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Nuclear Uranium Mining Laser",
+      "base_seconds": 324000,
+      "base_fee_c": 5400,
+      "inputs_items": {
+        "Titanium Steel Frame": 9,
+        "Wiring Bundle": 9,
+        "Gold-plated Circuit Board": 9,
+        "Heat Sink": 9,
+        "Uranium Laser Head": 9,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 9,
+        "T4 Uranium Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Uranium and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
       "category": "Mining lasers"
     },
     {
@@ -7502,6 +9434,42 @@ window.OREFARER_DATA = {
       "category": "Mining lasers"
     },
     {
+      "name": "T4 Liquid Hydrogen Tin Mining Laser",
+      "base_seconds": 126000,
+      "base_fee_c": 2100,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Tin Laser Head": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Tin Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Tin and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Nuclear Tin Mining Laser",
+      "base_seconds": 189000,
+      "base_fee_c": 3150,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Tin Laser Head": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Tin Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Tin and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
       "name": "T4 Nickel Mining Laser",
       "base_seconds": 72000,
       "base_fee_c": 1200,
@@ -7516,6 +9484,42 @@ window.OREFARER_DATA = {
         "T3 Nickel Mining Laser": 1
       },
       "description": "T4 mining laser · Mines Nickel and Ice at 0.225 m³/s. Requires a T4 or higher ship.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Liquid Hydrogen Nickel Mining Laser",
+      "base_seconds": 144000,
+      "base_fee_c": 2400,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Nickel Laser Head": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Nickel Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Nickel and Ice at 0.2588 m³/s. Requires a T4 or higher ship. Requires Liquid Hydrogen Cartridge. Drains 10% of one cartridge per minute while mining; stops when fuel runs out.",
+      "category": "Mining lasers"
+    },
+    {
+      "name": "T4 Nuclear Nickel Mining Laser",
+      "base_seconds": 216000,
+      "base_fee_c": 3600,
+      "inputs_items": {
+        "Titanium Steel Frame": 6,
+        "Wiring Bundle": 6,
+        "Gold-plated Circuit Board": 6,
+        "Heat Sink": 6,
+        "Nickel Laser Head": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "Pressure Vessel": 6,
+        "T4 Nickel Mining Laser": 1
+      },
+      "description": "T4 mining laser · Mines Nickel and Ice at 0.2925 m³/s. Requires a T4 or higher ship. Requires Nuclear Fuel Cartridge. Drains 20% of one cartridge per minute while mining; stops when fuel runs out.",
       "category": "Mining lasers"
     },
     {
