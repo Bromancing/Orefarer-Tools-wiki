@@ -4353,7 +4353,8 @@ window.OREFARER_DATA = {
       "tier": 1,
       "seconds_per_distance": 25,
       "unfueled_seconds_per_distance": 30,
-      "cartridge_pct_per_distance": 1
+      "cartridge_pct_per_distance": 1,
+      "cartridge": "Liquid Hydrogen Cartridge"
     },
     {
       "name": "T2 Fuel Powered Engine",
@@ -4375,7 +4376,8 @@ window.OREFARER_DATA = {
       "tier": 2,
       "seconds_per_distance": 20,
       "unfueled_seconds_per_distance": 25,
-      "cartridge_pct_per_distance": 1
+      "cartridge_pct_per_distance": 1,
+      "cartridge": "Liquid Hydrogen Cartridge"
     },
     {
       "name": "T3 Fuel Powered Engine",
@@ -4399,7 +4401,62 @@ window.OREFARER_DATA = {
       "tier": 3,
       "seconds_per_distance": 15,
       "unfueled_seconds_per_distance": 20,
-      "cartridge_pct_per_distance": 1
+      "cartridge_pct_per_distance": 1,
+      "cartridge": "Liquid Hydrogen Cartridge"
+    },
+    {
+      "name": "T4 Fuel Powered Engine",
+      "base_seconds": 108000,
+      "base_fee_c": 1800,
+      "inputs_items": {
+        "Titanium Steel Frame": 9,
+        "Wiring Bundle": 9,
+        "Gold-plated Circuit Board": 9,
+        "Pressure Vessel": 9,
+        "Heat Sink": 9,
+        "Titanium Brace": 9,
+        "Sensor Array": 12,
+        "Radiation Shield": 9,
+        "Composite Panel": 9,
+        "Ceramic Liner": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "T4 Engine 1": 1
+      },
+      "description": "Consumes 1% of a Liquid Hydrogen Cartridge per distance: 15 s/distance fueled, 20 s/distance without fuel. Slows down when fuel runs out.",
+      "category": "Engines",
+      "tier": 4,
+      "seconds_per_distance": 15,
+      "unfueled_seconds_per_distance": 20,
+      "cartridge_pct_per_distance": 1,
+      "cartridge": "Liquid Hydrogen Cartridge"
+    },
+    {
+      "name": "T4 Nuclear Powered Engine",
+      "base_seconds": 108000,
+      "base_fee_c": 1800,
+      "inputs_items": {
+        "Titanium Steel Frame": 9,
+        "Wiring Bundle": 9,
+        "Gold-plated Circuit Board": 9,
+        "Pressure Vessel": 9,
+        "Heat Sink": 9,
+        "Titanium Brace": 9,
+        "Sensor Array": 12,
+        "Radiation Shield": 9,
+        "Composite Panel": 9,
+        "Ceramic Liner": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "T4 Engine 1": 1
+      },
+      "description": "Consumes 1% of a Nuclear Fuel Cartridge per distance: 15 s/distance fueled, 20 s/distance without fuel. Slows down when fuel runs out.",
+      "category": "Engines",
+      "tier": 4,
+      "seconds_per_distance": 15,
+      "unfueled_seconds_per_distance": 20,
+      "cartridge_pct_per_distance": 1,
+      "cartridge": "Nuclear Fuel Cartridge"
     }
   ],
   "stations": [
@@ -7500,6 +7557,50 @@ window.OREFARER_DATA = {
       },
       "description": "T4 drone bay · Holds 8 hauling drones. Requires a T4 or higher ship and accepts drones up to the bay’s tier. Supports Auto Launch when mining starts and manual dispatch of partial loads.",
       "category": "Drone Bays"
+    },
+    {
+      "name": "T4 Fuel Powered Engine",
+      "base_seconds": 108000,
+      "base_fee_c": 1800,
+      "inputs_items": {
+        "Titanium Steel Frame": 9,
+        "Wiring Bundle": 9,
+        "Gold-plated Circuit Board": 9,
+        "Pressure Vessel": 9,
+        "Heat Sink": 9,
+        "Titanium Brace": 9,
+        "Sensor Array": 12,
+        "Radiation Shield": 9,
+        "Composite Panel": 9,
+        "Ceramic Liner": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "T4 Engine 1": 1
+      },
+      "description": "Consumes 1% of a Liquid Hydrogen Cartridge per distance: 15 s/distance fueled, 20 s/distance without fuel. Slows down when fuel runs out.",
+      "category": "Engines"
+    },
+    {
+      "name": "T4 Nuclear Powered Engine",
+      "base_seconds": 108000,
+      "base_fee_c": 1800,
+      "inputs_items": {
+        "Titanium Steel Frame": 9,
+        "Wiring Bundle": 9,
+        "Gold-plated Circuit Board": 9,
+        "Pressure Vessel": 9,
+        "Heat Sink": 9,
+        "Titanium Brace": 9,
+        "Sensor Array": 12,
+        "Radiation Shield": 9,
+        "Composite Panel": 9,
+        "Ceramic Liner": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "T4 Engine 1": 1
+      },
+      "description": "Consumes 1% of a Nuclear Fuel Cartridge per distance: 15 s/distance fueled, 20 s/distance without fuel. Slows down when fuel runs out.",
+      "category": "Engines"
     }
   ],
   "drone_specs": [

@@ -5102,7 +5102,8 @@ window.OREFARER_DATA = {
       "tier": 1,
       "seconds_per_distance": 25,
       "unfueled_seconds_per_distance": 30,
-      "cartridge_pct_per_distance": 1
+      "cartridge_pct_per_distance": 1,
+      "cartridge": "Liquid Hydrogen Cartridge"
     },
     {
       "name": "T2 Fuel Powered Engine",
@@ -5124,7 +5125,8 @@ window.OREFARER_DATA = {
       "tier": 2,
       "seconds_per_distance": 20,
       "unfueled_seconds_per_distance": 25,
-      "cartridge_pct_per_distance": 1
+      "cartridge_pct_per_distance": 1,
+      "cartridge": "Liquid Hydrogen Cartridge"
     },
     {
       "name": "T3 Fuel Powered Engine",
@@ -5148,7 +5150,62 @@ window.OREFARER_DATA = {
       "tier": 3,
       "seconds_per_distance": 15,
       "unfueled_seconds_per_distance": 20,
-      "cartridge_pct_per_distance": 1
+      "cartridge_pct_per_distance": 1,
+      "cartridge": "Liquid Hydrogen Cartridge"
+    },
+    {
+      "name": "T4 Fuel Powered Engine",
+      "base_seconds": 108000,
+      "base_fee_c": 1800,
+      "inputs_items": {
+        "Titanium Steel Frame": 9,
+        "Wiring Bundle": 9,
+        "Gold-plated Circuit Board": 9,
+        "Pressure Vessel": 9,
+        "Heat Sink": 9,
+        "Titanium Brace": 9,
+        "Sensor Array": 12,
+        "Radiation Shield": 9,
+        "Composite Panel": 9,
+        "Ceramic Liner": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "T4 Engine 1": 1
+      },
+      "description": "Consumes 1% of a Liquid Hydrogen Cartridge per distance: 15 s/distance fueled, 20 s/distance without fuel. Slows down when fuel runs out.",
+      "category": "Engines",
+      "tier": 4,
+      "seconds_per_distance": 15,
+      "unfueled_seconds_per_distance": 20,
+      "cartridge_pct_per_distance": 1,
+      "cartridge": "Liquid Hydrogen Cartridge"
+    },
+    {
+      "name": "T4 Nuclear Powered Engine",
+      "base_seconds": 108000,
+      "base_fee_c": 1800,
+      "inputs_items": {
+        "Titanium Steel Frame": 9,
+        "Wiring Bundle": 9,
+        "Gold-plated Circuit Board": 9,
+        "Pressure Vessel": 9,
+        "Heat Sink": 9,
+        "Titanium Brace": 9,
+        "Sensor Array": 12,
+        "Radiation Shield": 9,
+        "Composite Panel": 9,
+        "Ceramic Liner": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "T4 Engine 1": 1
+      },
+      "description": "Consumes 1% of a Nuclear Fuel Cartridge per distance: 15 s/distance fueled, 20 s/distance without fuel. Slows down when fuel runs out.",
+      "category": "Engines",
+      "tier": 4,
+      "seconds_per_distance": 15,
+      "unfueled_seconds_per_distance": 20,
+      "cartridge_pct_per_distance": 1,
+      "cartridge": "Nuclear Fuel Cartridge"
     }
   ],
   "stations": [
@@ -8249,6 +8306,50 @@ window.OREFARER_DATA = {
       },
       "description": "T4 drone bay · Holds 8 hauling drones. Requires a T4 or higher ship and accepts drones up to the bay’s tier. Supports Auto Launch when mining starts and manual dispatch of partial loads.",
       "category": "Drone Bays"
+    },
+    {
+      "name": "T4 Fuel Powered Engine",
+      "base_seconds": 108000,
+      "base_fee_c": 1800,
+      "inputs_items": {
+        "Titanium Steel Frame": 9,
+        "Wiring Bundle": 9,
+        "Gold-plated Circuit Board": 9,
+        "Pressure Vessel": 9,
+        "Heat Sink": 9,
+        "Titanium Brace": 9,
+        "Sensor Array": 12,
+        "Radiation Shield": 9,
+        "Composite Panel": 9,
+        "Ceramic Liner": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "T4 Engine 1": 1
+      },
+      "description": "Consumes 1% of a Liquid Hydrogen Cartridge per distance: 15 s/distance fueled, 20 s/distance without fuel. Slows down when fuel runs out.",
+      "category": "Engines"
+    },
+    {
+      "name": "T4 Nuclear Powered Engine",
+      "base_seconds": 108000,
+      "base_fee_c": 1800,
+      "inputs_items": {
+        "Titanium Steel Frame": 9,
+        "Wiring Bundle": 9,
+        "Gold-plated Circuit Board": 9,
+        "Pressure Vessel": 9,
+        "Heat Sink": 9,
+        "Titanium Brace": 9,
+        "Sensor Array": 12,
+        "Radiation Shield": 9,
+        "Composite Panel": 9,
+        "Ceramic Liner": 6,
+        "Silicarb Casing": 1,
+        "Precision Servo": 1,
+        "T4 Engine 1": 1
+      },
+      "description": "Consumes 1% of a Nuclear Fuel Cartridge per distance: 15 s/distance fueled, 20 s/distance without fuel. Slows down when fuel runs out.",
+      "category": "Engines"
     }
   ],
   "drone_specs": [
@@ -17504,7 +17605,7 @@ function renderEnginesPage() {
     let q = $('search').value.toLowerCase();
     if (active === 'Engines') {
         let arr = filtered(D.engines).slice().sort((a, b) => a.tier - b.tier || a.name.localeCompare(b.name));
-        s = panel('Engines', `${expandControls()}${arr.map(x => itemDetails(esc(x.name) + ` · ${f(x.seconds_per_distance, 3)}s/distance`, `${recipeRestrictions(x)}<p>${esc(x.description)}</p><h3>Fabrication inputs</h3>${table(['Component', 'Quantity'], Object.entries(x.inputs_items || {}).sort((a, b) => a[0].localeCompare(b[0])))}${table(['Specification', 'Value'], [['Travel time', `${f(x.seconds_per_distance, 3)}s/distance`], ['Fuel required', x.cartridge_pct_per_distance ? 'Liquid Hydrogen Cartridge' : 'No'], ['Unfueled travel time', x.cartridge_pct_per_distance ? `${f(x.unfueled_seconds_per_distance, 3)}s/distance` : 'Not applicable'], ['Fuel consumption', x.cartridge_pct_per_distance ? `${f(x.cartridge_pct_per_distance, 3)}% per distance` : 'None'], ['Base fabrication fee', `${f(x.base_fee_c)}c`], ['Talent-adjusted fee', `${f(fee(x.base_fee_c))}c`], ['Baseline fabrication time', time(x.base_seconds)], ['Talent-adjusted fabrication time', time(duration(x.base_seconds, 'Fabricator'))]])}${cartButton('fabricated', x.name)}`)).join('')}${info('Only Fuel Powered Engines require fuel; standard Engine 1 and Engine 2 operate without cartridges.')}`);
+        s = panel('Engines', `${expandControls()}${arr.map(x => itemDetails(esc(x.name) + ` · ${f(x.seconds_per_distance, 3)}s/distance`, `${recipeRestrictions(x)}<p>${esc(x.description)}</p><h3>Fabrication inputs</h3>${table(['Component', 'Quantity'], Object.entries(x.inputs_items || {}).sort((a, b) => a[0].localeCompare(b[0])))}${table(['Specification', 'Value'], [['Travel time', `${f(x.seconds_per_distance, 3)}s/distance`], ['Fuel required', x.cartridge || 'No'], ['Unfueled travel time', x.cartridge_pct_per_distance ? `${f(x.unfueled_seconds_per_distance, 3)}s/distance` : 'Not applicable'], ['Fuel consumption', x.cartridge_pct_per_distance ? `${f(x.cartridge_pct_per_distance, 3)}% per distance` : 'None'], ['Base fabrication fee', `${f(x.base_fee_c)}c`], ['Talent-adjusted fee', `${f(fee(x.base_fee_c))}c`], ['Baseline fabrication time', time(x.base_seconds)], ['Talent-adjusted fabrication time', time(duration(x.base_seconds, 'Fabricator'))]])}${cartButton('fabricated', x.name)}`)).join('')}${info('Powered engines use their matching cartridge and slow down when it runs out.')}`);
     }
     return s;
 }
@@ -17646,7 +17747,7 @@ function renderShoppingCartPage() {
 
 function laserOptions() { let ores = [...new Set(D.mining_lasers.map(x => x.ore))].sort((a, b) => oreOrder(a) - oreOrder(b)); return ores.map(ore => { let arr = D.mining_lasers.filter(x => x.ore === ore).sort((a, b) => a.tier - b.tier || ({ Standard: 0, fuel: 1, nuclear: 2 }[a.variant] - { Standard: 0, fuel: 1, nuclear: 2 }[b.variant])); return `<optgroup label="${esc(ore)}">${arr.map(x => `<option value="${esc(x.name)}"${selected('laser', x.name)}>${esc(x.name)}</option>`).join('')}</optgroup>`; }).join(''); }
 
-function calcUI() { let recipes = D.printing.slice().sort(sortName), drones = D.drone_specs.slice().sort(sortName); let field = (id, label, value) => `<label>${label}<input id="${id}" type="number" value="${stored(id, value)}" ${['x1', 'y1', 'x2', 'y2'].includes(id) ? '' : 'min="0"'}></label>`; let choose = (id, arr) => `<select id="${id}">${arr.map(x => `<option value="${esc(x.name)}"${selected(id, x.name)}>${esc(x.name)}</option>`).join('')}</select>`; return panel('Ore refining cost', `<div class="fields">${field('ore', 'Ore quantity m³', 100)}${field('quality', 'Quality %', 15)}${field('oreprice', 'Ore price c/m³', 3.98)}</div>${resetButton('ore')}<div id="oreout" class="result"></div>`) + panel('Printing and market', `<div class="fields"><label>Printed item${choose('recipe', recipes)}</label>${field('materialcost', 'Average refined material cost c/m³', 30)}${field('listing', 'Market listing price (c) for profit', 500)}</div>${resetButton('printing')}<div id="printout" class="result"></div>${info('Average material cost is an approximation; all refined inputs currently use the same price.')}`) + panel('Travel', `<div class="fields">${field('x1', 'Start X', 0)}${field('y1', 'Start Y', 0)}${field('x2', 'End X', 3)}${field('y2', 'End Y', 4)}${field('travelDistance', 'Distance (or enter coordinates)', 5)}<label>Piloted ship${choose('travelHull', D.ships.filter(ship => !ship.remote_only))}</label><label>Engine<select id="travelengine"></select></label>${field('travelFuel', 'Loaded Liquid Hydrogen Cartridge charge (100% per full cartridge)', 100)}${field('expansions', 'Fitted Cargo Expansions', 0)}${field('tanks', 'Fitted Auxiliary Fuel Tanks', 0)}</div>${resetButton('travel')}<div id="travelout" class="result"></div>${info('Travel uses straight-line distance. Fuel consumption and engine speed use the fitted hull and the charge available at departure.')}`) + panel('Infinite mining / sustainable drone hauling', `<p>Maximum ship-to-station distance where drone hauling matches mining output.</p>${info('A steady-state model: drones fly round trips and refuel at the ship or station. Fuel availability, turnaround timing and cargo buffering may affect actual results. Before launch the tank must cover the full round trip.')}<div id="laserresource" class="mining-resource-title"></div><div class="fields"><label>Mining laser<select id="laser">${laserOptions()}</select></label><label>Resource being mined<select id="minedore"></select></label><label>Drone model${choose('drone', drones)}</label>${field('dronen', 'Active drones', 2)}${field('shipcargo', 'Ship cargo capacity m³', 120)}${field('droneDistance', 'Distance from station', 5)}<label>Ship tier<select id="droneTier"><option value="1"${selected('droneTier', '1')}>T1</option><option value="2"${selected('droneTier', '2')}>T2</option><option value="3"${selected('droneTier', '3')}>T3</option><option value="4"${selected('droneTier', '4')}>T4</option></select></label></div>${resetButton('drone')}<div id="droneout" class="result"></div><div id="dronedetails" class="subresult"></div>${info('Drone Operator talent changes drone speed, while its skill level changes the control limit. Drones refuel as needed at either endpoint. The estimate uses one removable laser and assumes a compatible fitted drone bay.')}`); }
+function calcUI() { let recipes = D.printing.slice().sort(sortName), drones = D.drone_specs.slice().sort(sortName); let field = (id, label, value) => `<label>${label}<input id="${id}" type="number" value="${stored(id, value)}" ${['x1', 'y1', 'x2', 'y2'].includes(id) ? '' : 'min="0"'}></label>`; let choose = (id, arr) => `<select id="${id}">${arr.map(x => `<option value="${esc(x.name)}"${selected(id, x.name)}>${esc(x.name)}</option>`).join('')}</select>`; return panel('Ore refining cost', `<div class="fields">${field('ore', 'Ore quantity m³', 100)}${field('quality', 'Quality %', 15)}${field('oreprice', 'Ore price c/m³', 3.98)}</div>${resetButton('ore')}<div id="oreout" class="result"></div>`) + panel('Printing and market', `<div class="fields"><label>Printed item${choose('recipe', recipes)}</label>${field('materialcost', 'Average refined material cost c/m³', 30)}${field('listing', 'Market listing price (c) for profit', 500)}</div>${resetButton('printing')}<div id="printout" class="result"></div>${info('Average material cost is an approximation; all refined inputs currently use the same price.')}`) + panel('Travel', `<div class="fields">${field('x1', 'Start X', 0)}${field('y1', 'Start Y', 0)}${field('x2', 'End X', 3)}${field('y2', 'End Y', 4)}${field('travelDistance', 'Distance (or enter coordinates)', 5)}<label>Piloted ship${choose('travelHull', D.ships.filter(ship => !ship.remote_only))}</label><label>Engine<select id="travelengine"></select></label>${field('travelFuel', 'Loaded matching cartridge charge (100% per full cartridge)', 100)}${field('expansions', 'Fitted Cargo Expansions', 0)}${field('tanks', 'Fitted Auxiliary Fuel Tanks', 0)}</div>${resetButton('travel')}<div id="travelout" class="result"></div>${info('Travel uses straight-line distance. Fuel consumption and engine speed use the fitted hull and the charge available at departure.')}`) + panel('Infinite mining / sustainable drone hauling', `<p>Maximum ship-to-station distance where drone hauling matches mining output.</p>${info('A steady-state model: drones fly round trips and refuel at the ship or station. Fuel availability, turnaround timing and cargo buffering may affect actual results. Before launch the tank must cover the full round trip.')}<div id="laserresource" class="mining-resource-title"></div><div class="fields"><label>Mining laser<select id="laser">${laserOptions()}</select></label><label>Resource being mined<select id="minedore"></select></label><label>Drone model${choose('drone', drones)}</label>${field('dronen', 'Active drones', 2)}${field('shipcargo', 'Ship cargo capacity m³', 120)}${field('droneDistance', 'Distance from station', 5)}<label>Ship tier<select id="droneTier"><option value="1"${selected('droneTier', '1')}>T1</option><option value="2"${selected('droneTier', '2')}>T2</option><option value="3"${selected('droneTier', '3')}>T3</option><option value="4"${selected('droneTier', '4')}>T4</option></select></label></div>${resetButton('drone')}<div id="droneout" class="result"></div><div id="dronedetails" class="subresult"></div>${info('Drone Operator talent changes drone speed, while its skill level changes the control limit. Drones refuel as needed at either endpoint. The estimate uses one removable laser and assumes a compatible fitted drone bay.')}`); }
 
 function syncMinedOre() { let laser = D.mining_lasers.find(x => x.name === $('laser')?.value); let ore = $('minedore'); if (!laser || !ore)
     return; let current = ore.value || saved.calcs.minedore; let allowed = laser.targets; ore.innerHTML = allowed.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join(''); ore.value = allowed.includes(current) ? current : laser.ore; saved.calcs.minedore = ore.value; let display = $('laserresource'); if (display)
