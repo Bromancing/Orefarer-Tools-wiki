@@ -1064,6 +1064,33 @@
       "construction_items": {}
     },
     {
+      "name": "Atlas IV",
+      "category": "Ships",
+      "tier": 4,
+      "description": "A cargo hauler with three utility slots. Fit Cargo Expansions to carry more in each cargo slot.",
+      "remote_only": false,
+      "travel_multiplier": 5,
+      "travel_limit": 100,
+      "cargo_slots": 12,
+      "slot_depth_m3": 100,
+      "mining_mounts": 0,
+      "drone_bays": 0,
+      "utility_slots": 3,
+      "cartridge_capacity": 20,
+      "construction_hours": 168,
+      "construction_materials_m3": {
+        "Silicarb": 1000,
+        "Titanium Steel": 800,
+        "Steel": 600,
+        "Bronze": 300,
+        "Cupronickel": 200,
+        "Invar": 200,
+        "Gold": 400,
+        "Silver": 200
+      },
+      "construction_items": {}
+    },
+    {
       "name": "Boomerang IV",
       "category": "Drones",
       "tier": 4,
@@ -1275,6 +1302,33 @@
         "Wiring Bundle": 2,
         "Gold-plated Circuit Board": 2
       }
+    },
+    {
+      "name": "Narwhal IV",
+      "category": "Ships",
+      "tier": 4,
+      "description": "A mining ship with a large ore hold. Equip one mining laser of your choice. Its hold carries raw ore, ice and packaged Wayfarers.",
+      "remote_only": false,
+      "travel_multiplier": 5,
+      "travel_limit": 100,
+      "cargo_slots": 4,
+      "slot_depth_m3": 500,
+      "mining_mounts": 1,
+      "drone_bays": 0,
+      "utility_slots": 1,
+      "cartridge_capacity": 20,
+      "construction_hours": 168,
+      "construction_materials_m3": {
+        "Silicarb": 1000,
+        "Titanium Steel": 800,
+        "Steel": 600,
+        "Bronze": 300,
+        "Cupronickel": 200,
+        "Invar": 200,
+        "Gold": 200,
+        "Silver": 200
+      },
+      "construction_items": {}
     },
     {
       "name": "Pioneer I",
@@ -9338,6 +9392,269 @@
       "depth": 200
     },
     {
+      "name": "Atlas IV Blueprint",
+      "model": "Atlas IV",
+      "craft": "Atlas IV",
+      "specialization": null,
+      "method": "Copy",
+      "fee": 200000,
+      "seconds": 86400,
+      "requirements": {
+        "T4 Ship Design Package": 5
+      },
+      "upgrade": {
+        "source": "Atlas III",
+        "fee": 25000,
+        "item": "T4 Ship Design Package",
+        "count": 25
+      },
+      "depth": 100
+    },
+    {
+      "name": "Ice Atlas IV Blueprint",
+      "model": "Atlas IV",
+      "craft": "Ice Atlas IV",
+      "specialization": "water",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Atlas IV Blueprint": 1,
+        "Water": 4000
+      },
+      "depth": 200
+    },
+    {
+      "name": "Iron Atlas IV Blueprint",
+      "model": "Atlas IV",
+      "craft": "Iron Atlas IV",
+      "specialization": "iron",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Atlas IV Blueprint": 1,
+        "Iron": 4000
+      },
+      "depth": 200
+    },
+    {
+      "name": "Copper Atlas IV Blueprint",
+      "model": "Atlas IV",
+      "craft": "Copper Atlas IV",
+      "specialization": "copper",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Atlas IV Blueprint": 1,
+        "Copper": 4000
+      },
+      "depth": 200
+    },
+    {
+      "name": "Silicon Atlas IV Blueprint",
+      "model": "Atlas IV",
+      "craft": "Silicon Atlas IV",
+      "specialization": "silicon",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Atlas IV Blueprint": 1,
+        "Silicon": 4000
+      },
+      "depth": 200
+    },
+    {
+      "name": "Carbon Atlas IV Blueprint",
+      "model": "Atlas IV",
+      "craft": "Carbon Atlas IV",
+      "specialization": "carbon",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Atlas IV Blueprint": 1,
+        "Carbon": 4000
+      },
+      "depth": 200
+    },
+    {
+      "name": "Titanium Atlas IV Blueprint",
+      "model": "Atlas IV",
+      "craft": "Titanium Atlas IV",
+      "specialization": "titanium",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Atlas IV Blueprint": 1,
+        "Titanium": 4000
+      },
+      "depth": 200
+    },
+    {
+      "name": "Silver Atlas IV Blueprint",
+      "model": "Atlas IV",
+      "craft": "Silver Atlas IV",
+      "specialization": "silver",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Atlas IV Blueprint": 1,
+        "Silver": 4000
+      },
+      "depth": 200
+    },
+    {
+      "name": "Gold Atlas IV Blueprint",
+      "model": "Atlas IV",
+      "craft": "Gold Atlas IV",
+      "specialization": "gold",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Atlas IV Blueprint": 1,
+        "Gold": 4000
+      },
+      "depth": 200
+    },
+    {
+      "name": "Uranium Atlas IV Blueprint",
+      "model": "Atlas IV",
+      "craft": "Uranium Atlas IV",
+      "specialization": "uranium",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Atlas IV Blueprint": 1,
+        "Uranium": 4000
+      },
+      "depth": 200
+    },
+    {
+      "name": "Tin Atlas IV Blueprint",
+      "model": "Atlas IV",
+      "craft": "Tin Atlas IV",
+      "specialization": "tin",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Atlas IV Blueprint": 1,
+        "Tin": 4000
+      },
+      "depth": 200
+    },
+    {
+      "name": "Nickel Atlas IV Blueprint",
+      "model": "Atlas IV",
+      "craft": "Nickel Atlas IV",
+      "specialization": "nickel",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Atlas IV Blueprint": 1,
+        "Nickel": 4000
+      },
+      "depth": 200
+    },
+    {
+      "name": "Steel Atlas IV Blueprint",
+      "model": "Atlas IV",
+      "craft": "Steel Atlas IV",
+      "specialization": "steel",
+      "faction": "Veyra",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Atlas IV Blueprint": 1,
+        "Steel": 4000
+      },
+      "depth": 200
+    },
+    {
+      "name": "Titanium Steel Atlas IV Blueprint",
+      "model": "Atlas IV",
+      "craft": "Titanium Steel Atlas IV",
+      "specialization": "titanium_steel",
+      "faction": "Veyra",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Atlas IV Blueprint": 1,
+        "Titanium Steel": 4000
+      },
+      "depth": 200
+    },
+    {
+      "name": "Bronze Atlas IV Blueprint",
+      "model": "Atlas IV",
+      "craft": "Bronze Atlas IV",
+      "specialization": "bronze",
+      "faction": "Veyra",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Atlas IV Blueprint": 1,
+        "Bronze": 4000
+      },
+      "depth": 200
+    },
+    {
+      "name": "Cupronickel Atlas IV Blueprint",
+      "model": "Atlas IV",
+      "craft": "Cupronickel Atlas IV",
+      "specialization": "cupronickel",
+      "faction": "Veyra",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Atlas IV Blueprint": 1,
+        "Cupronickel": 4000
+      },
+      "depth": 200
+    },
+    {
+      "name": "Invar Atlas IV Blueprint",
+      "model": "Atlas IV",
+      "craft": "Invar Atlas IV",
+      "specialization": "invar",
+      "faction": "Veyra",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Atlas IV Blueprint": 1,
+        "Invar": 4000
+      },
+      "depth": 200
+    },
+    {
+      "name": "Silicarb Atlas IV Blueprint",
+      "model": "Atlas IV",
+      "craft": "Silicarb Atlas IV",
+      "specialization": "silicarb",
+      "faction": "Veyra",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Atlas IV Blueprint": 1,
+        "Silicarb": 4000
+      },
+      "depth": 200
+    },
+    {
       "name": "Swarmkeeper I Blueprint",
       "model": "Swarmkeeper I",
       "craft": "Swarmkeeper I",
@@ -15569,6 +15886,325 @@
       "fixedLaser": {
         "name": "Veyran Silicarb Laser",
         "rate": 0.25
+      }
+    },
+    {
+      "name": "Narwhal IV Blueprint",
+      "model": "Narwhal IV",
+      "craft": "Narwhal IV",
+      "specialization": null,
+      "method": "Copy",
+      "fee": 200000,
+      "seconds": 86400,
+      "requirements": {
+        "T4 Ship Design Package": 5
+      },
+      "upgrade": {
+        "source": "Narwhal III",
+        "fee": 25000,
+        "item": "T4 Ship Design Package",
+        "count": 25
+      },
+      "depth": 500
+    },
+    {
+      "name": "Iron Narwhal IV Blueprint",
+      "model": "Narwhal IV",
+      "craft": "Iron Narwhal IV",
+      "specialization": "iron",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Narwhal IV Blueprint": 1,
+        "Iron Laser Head": 200
+      },
+      "depth": 500,
+      "fixedLaser": {
+        "name": "T4 Iron Mining Laser",
+        "rate": 0.28125
+      }
+    },
+    {
+      "name": "Copper Narwhal IV Blueprint",
+      "model": "Narwhal IV",
+      "craft": "Copper Narwhal IV",
+      "specialization": "copper",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Narwhal IV Blueprint": 1,
+        "Copper Laser Head": 200
+      },
+      "depth": 500,
+      "fixedLaser": {
+        "name": "T4 Copper Mining Laser",
+        "rate": 0.28125
+      }
+    },
+    {
+      "name": "Silicon Narwhal IV Blueprint",
+      "model": "Narwhal IV",
+      "craft": "Silicon Narwhal IV",
+      "specialization": "silicon",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Narwhal IV Blueprint": 1,
+        "Silicon Laser Head": 200
+      },
+      "depth": 500,
+      "fixedLaser": {
+        "name": "T4 Silicon Mining Laser",
+        "rate": 0.28125
+      }
+    },
+    {
+      "name": "Carbon Narwhal IV Blueprint",
+      "model": "Narwhal IV",
+      "craft": "Carbon Narwhal IV",
+      "specialization": "carbon",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Narwhal IV Blueprint": 1,
+        "Carbon Laser Head": 200
+      },
+      "depth": 500,
+      "fixedLaser": {
+        "name": "T4 Carbon Mining Laser",
+        "rate": 0.28125
+      }
+    },
+    {
+      "name": "Titanium Narwhal IV Blueprint",
+      "model": "Narwhal IV",
+      "craft": "Titanium Narwhal IV",
+      "specialization": "titanium",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Narwhal IV Blueprint": 1,
+        "Titanium Laser Head": 200
+      },
+      "depth": 500,
+      "fixedLaser": {
+        "name": "T4 Titanium Mining Laser",
+        "rate": 0.28125
+      }
+    },
+    {
+      "name": "Silver Narwhal IV Blueprint",
+      "model": "Narwhal IV",
+      "craft": "Silver Narwhal IV",
+      "specialization": "silver",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Narwhal IV Blueprint": 1,
+        "Silver Laser Head": 200
+      },
+      "depth": 500,
+      "fixedLaser": {
+        "name": "T4 Silver Mining Laser",
+        "rate": 0.28125
+      }
+    },
+    {
+      "name": "Gold Narwhal IV Blueprint",
+      "model": "Narwhal IV",
+      "craft": "Gold Narwhal IV",
+      "specialization": "gold",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Narwhal IV Blueprint": 1,
+        "Gold Laser Head": 200
+      },
+      "depth": 500,
+      "fixedLaser": {
+        "name": "T4 Gold Mining Laser",
+        "rate": 0.28125
+      }
+    },
+    {
+      "name": "Uranium Narwhal IV Blueprint",
+      "model": "Narwhal IV",
+      "craft": "Uranium Narwhal IV",
+      "specialization": "uranium",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Narwhal IV Blueprint": 1,
+        "Uranium Laser Head": 200
+      },
+      "depth": 500,
+      "fixedLaser": {
+        "name": "T4 Uranium Mining Laser",
+        "rate": 0.28125
+      }
+    },
+    {
+      "name": "Tin Narwhal IV Blueprint",
+      "model": "Narwhal IV",
+      "craft": "Tin Narwhal IV",
+      "specialization": "tin",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Narwhal IV Blueprint": 1,
+        "Tin Laser Head": 200
+      },
+      "depth": 500,
+      "fixedLaser": {
+        "name": "T4 Tin Mining Laser",
+        "rate": 0.28125
+      }
+    },
+    {
+      "name": "Nickel Narwhal IV Blueprint",
+      "model": "Narwhal IV",
+      "craft": "Nickel Narwhal IV",
+      "specialization": "nickel",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Narwhal IV Blueprint": 1,
+        "Nickel Laser Head": 200
+      },
+      "depth": 500,
+      "fixedLaser": {
+        "name": "T4 Nickel Mining Laser",
+        "rate": 0.28125
+      }
+    },
+    {
+      "name": "Steel Narwhal IV Blueprint",
+      "model": "Narwhal IV",
+      "craft": "Steel Narwhal IV",
+      "specialization": "steel",
+      "faction": "Veyra",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Narwhal IV Blueprint": 1,
+        "Iron Laser Head": 200,
+        "Carbon Laser Head": 200
+      },
+      "depth": 500,
+      "fixedLaser": {
+        "name": "T4 Veyran Steel Laser",
+        "rate": 0.28125
+      }
+    },
+    {
+      "name": "Titanium Steel Narwhal IV Blueprint",
+      "model": "Narwhal IV",
+      "craft": "Titanium Steel Narwhal IV",
+      "specialization": "titanium_steel",
+      "faction": "Veyra",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Narwhal IV Blueprint": 1,
+        "Iron Laser Head": 200,
+        "Titanium Laser Head": 200
+      },
+      "depth": 500,
+      "fixedLaser": {
+        "name": "T4 Veyran Titanium Steel Laser",
+        "rate": 0.28125
+      }
+    },
+    {
+      "name": "Bronze Narwhal IV Blueprint",
+      "model": "Narwhal IV",
+      "craft": "Bronze Narwhal IV",
+      "specialization": "bronze",
+      "faction": "Veyra",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Narwhal IV Blueprint": 1,
+        "Copper Laser Head": 200,
+        "Tin Laser Head": 200
+      },
+      "depth": 500,
+      "fixedLaser": {
+        "name": "T4 Veyran Bronze Laser",
+        "rate": 0.28125
+      }
+    },
+    {
+      "name": "Cupronickel Narwhal IV Blueprint",
+      "model": "Narwhal IV",
+      "craft": "Cupronickel Narwhal IV",
+      "specialization": "cupronickel",
+      "faction": "Veyra",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Narwhal IV Blueprint": 1,
+        "Copper Laser Head": 200,
+        "Nickel Laser Head": 200
+      },
+      "depth": 500,
+      "fixedLaser": {
+        "name": "T4 Veyran Cupronickel Laser",
+        "rate": 0.28125
+      }
+    },
+    {
+      "name": "Invar Narwhal IV Blueprint",
+      "model": "Narwhal IV",
+      "craft": "Invar Narwhal IV",
+      "specialization": "invar",
+      "faction": "Veyra",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Narwhal IV Blueprint": 1,
+        "Iron Laser Head": 200,
+        "Nickel Laser Head": 200
+      },
+      "depth": 500,
+      "fixedLaser": {
+        "name": "T4 Veyran Invar Laser",
+        "rate": 0.28125
+      }
+    },
+    {
+      "name": "Silicarb Narwhal IV Blueprint",
+      "model": "Narwhal IV",
+      "craft": "Silicarb Narwhal IV",
+      "specialization": "silicarb",
+      "faction": "Veyra",
+      "method": "Specialize",
+      "fee": 100000,
+      "seconds": 86400,
+      "requirements": {
+        "Narwhal IV Blueprint": 1,
+        "Silicon Laser Head": 200,
+        "Carbon Laser Head": 200
+      },
+      "depth": 500,
+      "fixedLaser": {
+        "name": "T4 Veyran Silicarb Laser",
+        "rate": 0.28125
       }
     },
     {
