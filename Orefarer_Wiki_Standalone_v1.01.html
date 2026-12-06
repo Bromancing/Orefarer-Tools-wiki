@@ -1926,32 +1926,6 @@ window.OREFARER_DATA = {
       "construction_items": {}
     },
     {
-      "name": "Deployable Radar",
-      "category": "Deployables",
-      "tier": 4,
-      "remote_only": true,
-      "travel_multiplier": 1,
-      "travel_limit": 100,
-      "mining_mounts": 0,
-      "drone_bays": 0,
-      "utility_slots": 0,
-      "cartridge_capacity": 0,
-      "construction_hours": 48,
-      "construction_materials_m3": {},
-      "construction_items": {
-        "Radar Assembly": 4,
-        "Power Core": 2,
-        "Radio Receiver": 2,
-        "Radio Transmitter": 2,
-        "Sensor Array": 8,
-        "Silicarb Casing": 8,
-        "Precision Servo": 4,
-        "Heat Exchanger": 4,
-        "Wiring Bundle": 4,
-        "Gold-plated Circuit Board": 4
-      }
-    },
-    {
       "name": "Deployable Refinery",
       "category": "Deployables",
       "tier": 4,
@@ -1975,7 +1949,8 @@ window.OREFARER_DATA = {
         "Ceramic Liner": 4,
         "Wiring Bundle": 2,
         "Gold-plated Circuit Board": 2
-      }
+      },
+      "description": "Adds a shared lane for standard refining recipes at half normal speed."
     },
     {
       "name": "Deployable Station",
@@ -2003,7 +1978,8 @@ window.OREFARER_DATA = {
         "Radiation Shield": 4,
         "Sensor Array": 2,
         "Gold-plated Circuit Board": 2
-      }
+      },
+      "description": "Establishes a player station with 10,000 m³ of storage."
     },
     {
       "name": "Deployable Storage Unit",
@@ -2025,7 +2001,8 @@ window.OREFARER_DATA = {
         "Hull Panel": 4,
         "Wiring Bundle": 2,
         "Gold-plated Circuit Board": 2
-      }
+      },
+      "description": "Adds 10,000 m³ of storage to your station."
     },
     {
       "name": "Deployable Veyra Alloy Refinery",
@@ -2051,7 +2028,8 @@ window.OREFARER_DATA = {
         "Ceramic Liner": 4,
         "Wiring Bundle": 2,
         "Gold-plated Circuit Board": 2
-      }
+      },
+      "description": "Adds a shared lane for refining mined alloy ore at half normal speed."
     },
     {
       "name": "Narwhal IV",
@@ -10408,16 +10386,8 @@ window.OREFARER_DATA = {
   ],
   "reference_items": [
     {
-      "name": "Radar",
-      "description": "Legacy deployable radar. Existing units can still be deployed. Fabrication has retired."
-    },
-    {
-      "name": "Claim Anchor",
-      "description": "Legacy deployable equipment for asteroid claims. Existing anchors remain usable. Fabrication has retired."
-    },
-    {
       "name": "Data Capsule",
-      "description": "Temporary Veyra observation-stage item. Collect capsules from observation posts by ship and deliver them to Directorate HQ. Each occupies 1 m³."
+      "description": "During the Veyra observation stage, pilots collected these capsules at observation posts and delivered them by ship to Directorate HQ. Each capsule occupied 1 m³."
     }
   ],
   "alloys": [
@@ -19109,18 +19079,6 @@ window.OREFARER_DATA = {
       "fee": 50000,
       "seconds": 86400,
       "requirements": {}
-    },
-    {
-      "name": "Deployable Radar Blueprint",
-      "model": "Deployable Radar",
-      "craft": "Deployable Radar",
-      "specialization": null,
-      "faction": "Directorate",
-      "npcPrice": 300000,
-      "method": "Copy",
-      "fee": 100000,
-      "seconds": 86400,
-      "requirements": {}
     }
   ],
   "talent_groups": {
@@ -19568,7 +19526,7 @@ function renderOverviewPage() {
     let s = '';
     let q = $('search').value.toLowerCase();
     if (active === 'Overview')
-        s = panel('Overview', `<p>Explore the Orefarer 0.8 catalogue.</p><p>Adjust your <a href="#skills" data-goto="Skills & Talents">skills and talents</a> to personalize costs, production times and unlocks.</p><div class="reset-tools"><button class="action" data-reset="all">Reset all skills, talents and calculators</button></div><div class="overview-bottom"><h3>Recipes and reference data</h3><p>${D.resources.length} raw resources · ${D.printing.length} printing recipes · ${D.fabrication_recipes.length} structured fabrication recipes · ${D.mining_lasers.length} mining laser configurations · ${D.ships.length} shipyard models · ${D.blueprints.length} matching blueprints.</p><p>Resources and refined materials use m³, printed and fabricated products use items, and prices use credits (c).</p></div>`);
+        s = panel('Overview', `<p>Explore the Orefarer 0.8 catalogue.</p><p>Adjust your <a href="#skills" data-goto="Skills & Talents">skills and talents</a> to personalize costs, production times and unlocks.</p><div class="reset-tools"><button class="action" data-reset="all">Reset all skills, talents and calculators</button></div><div class="overview-bottom"><h3>Recipes and reference data</h3><p>${D.resources.length} raw resources · ${D.printing.length} printing recipes · ${D.fabrication_recipes.length} fabrication recipes · ${D.mining_lasers.length} mining laser configurations · ${D.ships.length} shipyard models · ${D.blueprints.length} matching blueprints.</p><p>Resources and refined materials use m³, printed and fabricated products use items, and prices use credits (c).</p></div>`);
     return s;
 }
 
@@ -19577,7 +19535,7 @@ function renderResourcesRefiningPage() {
     let s = '';
     let q = $('search').value.toLowerCase();
     if (active === 'Resources & Refining')
-        s = panel('Resources', table(['Raw ore'], D.resources.filter(x => x.toLowerCase().includes(q)).sort((a, b) => oreOrder(a) - oreOrder(b)).map(x => [x]))) + panel('Veyran alloy mining', table(['Alloy', 'Primary deposit', 'Secondary deposit', 'Mining / Refining level'], D.alloys.filter(a => [a.name, a.primary, a.secondary].join(' ').toLowerCase().includes(q)).map(a => [a.name, a.primary + ' ' + Math.round(a.share * 100) + '%', a.secondary + ' ' + Math.round((1 - a.share) * 100) + '%', a.level]))) + panel('Refined products', D.resources.filter(x => x.toLowerCase().includes(q)).sort((a, b) => oreOrder(a) - oreOrder(b)).map(x => `<div class="recipe"><strong>${esc(x === 'Ice' ? 'Water' : x)}</strong> ${cartButton('refined', x === 'Ice' ? 'Water' : x)}</div>`).join('') + [...new Set([...Object.keys(D.refining.products), ...D.alloys.map(a => a.name)])].filter(x => x.toLowerCase().includes(q)).map(x => `<div class="recipe"><strong>${esc(x)}</strong> ${cartButton('refined', x)}</div>`).join('')) + panel('Refining and ore quality', `<p><b>Ore quality (%)</b> is the portion of mined ore that becomes refined material. A 15% quality ore yields 0.15 m³ refined for each 1 m³ raw ore.</p><p class="formula">Refined m³ = Raw ore m³ × (Quality % ÷ 100)</p><p>Example: 100 m³ Iron ore at 15% quality → <b>15 m³ Refined Iron</b>.</p><div class="fields"><label>Raw ore (m³)<input type="number" id="refineqty" min="0" step="any" value="${stored('refineqty', '100')}"></label><label>Ore quality (%)<input type="number" id="refineq" min="0" max="100" step="any" value="${stored('refineq', '15')}"></label></div><div class="result" id="refineout"></div><p>Base refining fee: approximately <b>1c per m³ of refined output</b>. Your talent-adjusted fee: <b>${f(fee(1))}c/m³</b>.</p>${resetButton('refining')}<div class="refine-steps">${[['Ice → Water', 'Ice purity determines Water output. Example: 100 m³ Ice at 85% purity produces 85 m³ Water.'], ['Liquid Hydrogen', '5 m³ Water produces 1 m³ Liquid Hydrogen.'], ['Methane', '1.90 m³ Water and 0.29 m³ Carbon produce 2 m³ Methane.'], ['Steel', '1 m³ Refined Iron + 0.2 m³ Refined Carbon produces 0.4 m³ Steel.'], ['Titanium Steel', '1 m³ Refined Iron + 0.3 m³ Refined Carbon + 0.3 m³ Refined Titanium produces 0.4 m³ Titanium Steel.']].map(([a, b]) => `<div class="refine-step"><strong>${a}</strong><p>${b}</p></div>`).join('')}</div>`);
+        s = panel('Resources', table(['Raw ore'], D.resources.filter(x => x.toLowerCase().includes(q)).sort((a, b) => oreOrder(a) - oreOrder(b)).map(x => [x]))) + panel('Veyran alloy mining', '<p>Fit the matching Veyran laser and select an asteroid with both deposits. The percentages below show how much of each deposit the laser consumes and the deposit qualities that give perfect alloy. Subtract each deposit’s distance from its target, in percentage points, from 100%. For Steel, 80% Iron and 25% Carbon give 59% quality (100 − 18 − 23). Refine the unrefined alloy at a Veyra station or a player station with a Veyra Alloy Refinery.</p>' + table(['Alloy', 'Primary deposit', 'Secondary deposit', 'Mining / Refining level'], D.alloys.filter(a => [a.name, a.primary, a.secondary].join(' ').toLowerCase().includes(q)).map(a => [a.name, a.primary + ' ' + Math.round(a.share * 100) + '%', a.secondary + ' ' + Math.round((1 - a.share) * 100) + '%', a.level]))) + panel('Refined products', D.resources.filter(x => x.toLowerCase().includes(q)).sort((a, b) => oreOrder(a) - oreOrder(b)).map(x => `<div class="recipe"><strong>${esc(x === 'Ice' ? 'Water' : x)}</strong> ${cartButton('refined', x === 'Ice' ? 'Water' : x)}</div>`).join('') + [...new Set([...Object.keys(D.refining.products), ...D.alloys.map(a => a.name)])].filter(x => x.toLowerCase().includes(q)).map(x => `<div class="recipe"><strong>${esc(x)}</strong> ${cartButton('refined', x)}</div>`).join('')) + panel('Refining and ore quality', `<p><b>Ore quality (%)</b> is the portion of mined ore that becomes refined material. A 15% quality ore yields 0.15 m³ refined for each 1 m³ raw ore.</p><p class="formula">Refined m³ = Raw ore m³ × (Quality % ÷ 100)</p><p>Example: 100 m³ Iron ore at 15% quality → <b>15 m³ Refined Iron</b>.</p><div class="fields"><label>Raw ore (m³)<input type="number" id="refineqty" min="0" step="any" value="${stored('refineqty', '100')}"></label><label>Ore quality (%)<input type="number" id="refineq" min="0" max="100" step="any" value="${stored('refineq', '15')}"></label></div><div class="result" id="refineout"></div><p>Base refining fee: approximately <b>1c per m³ of refined output</b>. Your talent-adjusted fee: <b>${f(fee(1))}c/m³</b>.</p>${resetButton('refining')}<div class="refine-steps">${[['Ice → Water', 'Ice purity determines Water output. Example: 100 m³ Ice at 85% purity produces 85 m³ Water.'], ['Liquid Hydrogen', '5 m³ Water produces 1 m³ Liquid Hydrogen.'], ['Methane', '1.90 m³ Water and 0.29 m³ Carbon produce 2 m³ Methane.'], ['Steel', '1 m³ Refined Iron + 0.2 m³ Refined Carbon produces 0.4 m³ Steel.'], ['Titanium Steel', '1 m³ Refined Iron + 0.3 m³ Refined Carbon + 0.3 m³ Refined Titanium produces 0.4 m³ Titanium Steel.']].map(([a, b]) => `<div class="refine-step"><strong>${a}</strong><p>${b}</p></div>`).join('')}</div>`);
     return s;
 }
 
@@ -19625,7 +19583,7 @@ function renderOtherFabricationPage() {
             if (!arr.length)
                 return '';
             return panel(group, `${expandControls()}${arr.map(x => itemDetails(`${esc(x.name)} · ${f(x.base_fee_c)}c base fee`, `${recipeRestrictions(x)}<p>${esc(x.description)}</p>${table(['Component or equipment', 'Items needed'], Object.entries(x.inputs_items).sort((a, b) => a[0].localeCompare(b[0])).map(([k, v]) => [k, v]))}<p>Base fee: ${f(x.base_fee_c)}c · With talents: ${f(fee(x.base_fee_c))}c</p><p>Base time: ${time(x.base_seconds)} · With talents: ${time(duration(x.base_seconds, 'Fabricator'))}</p>${cartButton('fabricated', x.name)}`)).join('')}`);
-        }).join('') + panel('Legacy and event items', filtered(D.reference_items).map(item => itemDetails(esc(item.name), esc(item.description))).join(''));
+        }).join('') + panel('Event items', filtered(D.reference_items).map(item => itemDetails(esc(item.name), esc(item.description))).join(''));
     }
     return s;
 }
@@ -19641,6 +19599,7 @@ function renderShipsPage() {
         return itemDetails(esc(model.name), `<p>${esc(model.category)} · Tier ${model.tier} · ${time(duration(model.construction_hours * 3600, 'Shipwright'))} construction</p>
             <p>${esc(model.description)}</p>${model.category === 'Deployables' ? '' : table(['Fitting', 'Base specification'], [
                 ['Cargo', model.cargo_slots + ' × ' + model.slot_depth_m3 + ' m³'],
+                ['Hull travel time multiplier', model.travel_multiplier + '×'],
                 ['Drive', model.integrated_drive ? model.integrated_drive + ' s/distance' : 'Removable engine'],
                 ['Laser mounts / drone bays / utility slots', [model.mining_mounts, model.drone_bays, model.utility_slots].join(' / ')],
                 ['Cartridges per fuel slot', model.cartridge_capacity]])}
@@ -19714,7 +19673,7 @@ function renderStationsProjectsPage() {
             ) +
             panel(
                 "Station operations",
-                `<p>Station inventory is private to each player. Refining, printing, and fabrication have private and shared production lanes. A player can rent one extra private lane per facility at a station for 5,000 credits for 24 hours. Canceling a queued order refunds its processing fee; canceling an active order does not.</p><p>Stations are permanent. The map is a two-dimensional coordinate grid centered on Directorate HQ at (0, 0). Discovered spaces refresh after 24 hours unless active asteroid mining pauses expiration.</p>`,
+                `<p>At faction stations, inventory is private to each player. Refining, printing, and fabrication have private and shared production lanes. A player can rent one extra private lane per facility at a station for 5,000 credits for 24 hours. Canceling a queued order refunds its processing fee; canceling an active order does not.</p><p>Stations are permanent. The map is a two-dimensional coordinate grid centered on Directorate HQ at (0, 0). Discovered spaces refresh after 24 hours unless active asteroid mining pauses expiration.</p>`,
             );
     return s;
 }
@@ -20000,6 +19959,10 @@ function migrateItemNames() {
         const key = cartKey(kind, name);
         saved.cart[key] = { kind, name, qty: n(saved.cart[key]?.qty) + n(item.qty) };
         delete saved.cart[oldKey];
+    }
+    for (const [key, entry] of Object.entries(saved.cart)) {
+        if (entry.kind === 'ship' && !D.blueprints.some(blueprint => blueprint.craft === entry.name))
+            delete saved.cart[key];
     }
     const previousLaser = D.mining_lasers.find(l => l.previous_name && l.previous_name === saved.calcs.laser);
     if (previousLaser) saved.calcs.laser = previousLaser.name;

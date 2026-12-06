@@ -15,6 +15,10 @@ function migrateItemNames() {
         saved.cart[key] = { kind, name, qty: n(saved.cart[key]?.qty) + n(item.qty) };
         delete saved.cart[oldKey];
     }
+    for (const [key, entry] of Object.entries(saved.cart)) {
+        if (entry.kind === 'ship' && !D.blueprints.some(blueprint => blueprint.craft === entry.name))
+            delete saved.cart[key];
+    }
     const previousLaser = D.mining_lasers.find(l => l.previous_name && l.previous_name === saved.calcs.laser);
     if (previousLaser) saved.calcs.laser = previousLaser.name;
     if (saved.calcs.recipe === 'Fuel Cartridge') saved.calcs.recipe = 'Liquid Hydrogen Cartridge';

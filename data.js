@@ -1177,32 +1177,6 @@ window.OREFARER_DATA = {
       "construction_items": {}
     },
     {
-      "name": "Deployable Radar",
-      "category": "Deployables",
-      "tier": 4,
-      "remote_only": true,
-      "travel_multiplier": 1,
-      "travel_limit": 100,
-      "mining_mounts": 0,
-      "drone_bays": 0,
-      "utility_slots": 0,
-      "cartridge_capacity": 0,
-      "construction_hours": 48,
-      "construction_materials_m3": {},
-      "construction_items": {
-        "Radar Assembly": 4,
-        "Power Core": 2,
-        "Radio Receiver": 2,
-        "Radio Transmitter": 2,
-        "Sensor Array": 8,
-        "Silicarb Casing": 8,
-        "Precision Servo": 4,
-        "Heat Exchanger": 4,
-        "Wiring Bundle": 4,
-        "Gold-plated Circuit Board": 4
-      }
-    },
-    {
       "name": "Deployable Refinery",
       "category": "Deployables",
       "tier": 4,
@@ -1226,7 +1200,8 @@ window.OREFARER_DATA = {
         "Ceramic Liner": 4,
         "Wiring Bundle": 2,
         "Gold-plated Circuit Board": 2
-      }
+      },
+      "description": "Adds a shared lane for standard refining recipes at half normal speed."
     },
     {
       "name": "Deployable Station",
@@ -1254,7 +1229,8 @@ window.OREFARER_DATA = {
         "Radiation Shield": 4,
         "Sensor Array": 2,
         "Gold-plated Circuit Board": 2
-      }
+      },
+      "description": "Establishes a player station with 10,000 m³ of storage."
     },
     {
       "name": "Deployable Storage Unit",
@@ -1276,7 +1252,8 @@ window.OREFARER_DATA = {
         "Hull Panel": 4,
         "Wiring Bundle": 2,
         "Gold-plated Circuit Board": 2
-      }
+      },
+      "description": "Adds 10,000 m³ of storage to your station."
     },
     {
       "name": "Deployable Veyra Alloy Refinery",
@@ -1302,7 +1279,8 @@ window.OREFARER_DATA = {
         "Ceramic Liner": 4,
         "Wiring Bundle": 2,
         "Gold-plated Circuit Board": 2
-      }
+      },
+      "description": "Adds a shared lane for refining mined alloy ore at half normal speed."
     },
     {
       "name": "Narwhal IV",
@@ -9659,16 +9637,8 @@ window.OREFARER_DATA = {
   ],
   "reference_items": [
     {
-      "name": "Radar",
-      "description": "Legacy deployable radar. Existing units can still be deployed. Fabrication has retired."
-    },
-    {
-      "name": "Claim Anchor",
-      "description": "Legacy deployable equipment for asteroid claims. Existing anchors remain usable. Fabrication has retired."
-    },
-    {
       "name": "Data Capsule",
-      "description": "Temporary Veyra observation-stage item. Collect capsules from observation posts by ship and deliver them to Directorate HQ. Each occupies 1 m³."
+      "description": "During the Veyra observation stage, pilots collected these capsules at observation posts and delivered them by ship to Directorate HQ. Each capsule occupied 1 m³."
     }
   ],
   "alloys": [
@@ -18358,18 +18328,6 @@ window.OREFARER_DATA = {
       "npcPrice": 150000,
       "method": "Copy",
       "fee": 50000,
-      "seconds": 86400,
-      "requirements": {}
-    },
-    {
-      "name": "Deployable Radar Blueprint",
-      "model": "Deployable Radar",
-      "craft": "Deployable Radar",
-      "specialization": null,
-      "faction": "Directorate",
-      "npcPrice": 300000,
-      "method": "Copy",
-      "fee": 100000,
       "seconds": 86400,
       "requirements": {}
     }
