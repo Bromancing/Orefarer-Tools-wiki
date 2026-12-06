@@ -49,7 +49,7 @@ const info = (message) => `<details class="info-tip"><summary aria-label="More i
 
 const STORE = 'orefarer-wiki-v3';
 
-const ORE_ORDER = ['Iron', 'Copper', 'Silicon', 'Carbon', 'Titanium', 'Silver', 'Gold', 'Uranium'];
+const ORE_ORDER = ['Iron', 'Copper', 'Silicon', 'Carbon', 'Tin', 'Titanium', 'Nickel', 'Silver', 'Gold', 'Uranium'];
 
 const oreOrder = x => { let i = ORE_ORDER.indexOf(x); return i < 0 ? 999 : i; };
 

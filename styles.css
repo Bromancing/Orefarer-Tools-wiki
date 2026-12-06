@@ -709,3 +709,11 @@ sup {
   .talent-heading > span { grid-column: 1; }
   .rank-actions { grid-column: 2; grid-row: 1 / 3; }
 }
+
+#skills-export {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0.4rem 0;
+    resize: vertical;
+}

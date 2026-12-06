@@ -1,4 +1,4 @@
-# Orefarer Wiki v1.01
+# Orefarer Wiki · Release 0.8
 
 This is the editable, multi-file edition of the Orefarer Wiki.
 
@@ -22,6 +22,8 @@ If your browser blocks local scripts, serve the folder using a local HTTP server
 
 ## Skills and talents
 
+In the game, open your own profile’s **Information** tab and select **Copy skills export**. Paste the JSON on the wiki’s **Skills & Talents** page and select **Import skills and talents** to replace your local skill XP and talent ranks.
+
 In **Skills & Talents**, enter skill levels or total XP on the Skills tab. On the Talents tab, use + and − to plan ranks, then select **Apply** to save them to the local calculator profile. Each skill level above one grants a Talent Point. Older saved levels start at the minimum XP for that level.
 
 ## Community projects
@@ -31,7 +33,7 @@ The outdated project directory was removed. The Stations & Projects page now con
 ## Notes
 
 - Browser-saved settings use the same key as v12, where the browser permits local storage.
-- Catalogue values and calculator rules use MMO main at `da4a5b5a`. Station records are historical community observations.
+- The Ships section includes every buildable variant, blueprint and deployable. Station records are historical community observations.
 - Edit `data.json` and the source scripts, then run `node build.mjs` to regenerate both `data.js` and the standalone HTML. Node is required only for rebuilding.
 
 ## Single-file offline version
