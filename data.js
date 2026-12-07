@@ -5627,33 +5627,28 @@ window.OREFARER_DATA = {
   ],
   "stations": [
     {
-      "name": "Directorate HQ",
+      "name": "Anchor Titanium Outpost",
       "coordinates": [
-        0,
-        0
+        7,
+        -56
       ],
       "facilities": [
-        "Inventory",
-        "Refining",
-        "Printing",
-        "Fabrication",
-        "Contracts",
-        "Market",
-        "Ships",
-        "Shipyard"
-      ]
+        "Refining"
+      ],
+      "refining_specialty": "Titanium",
+      "refining_speed_multiplier": 2
     },
     {
-      "name": "Neutron Confluence Iron Outpost",
+      "name": "Bastion Iron Outpost",
       "coordinates": [
-        -21,
-        46
+        56,
+        -15
       ],
       "facilities": [
-        "Inventory",
-        "Refining",
-        "Ships"
-      ]
+        "Refining"
+      ],
+      "refining_specialty": "Iron",
+      "refining_speed_multiplier": 2
     },
     {
       "name": "Beacon Refining Outpost",
@@ -5662,20 +5657,145 @@ window.OREFARER_DATA = {
         -13
       ],
       "facilities": [
-        "Inventory",
         "Refining",
-        "Ships"
+        "Printing",
+        "Fabrication"
       ]
     },
     {
-      "name": "Traverse Storage Outpost",
+      "name": "Binary Compass Point",
       "coordinates": [
-        -7,
-        8
+        0,
+        -25
       ],
       "facilities": [
-        "Inventory",
-        "Ships"
+        "Refining",
+        "Printing",
+        "Fabrication",
+        "Contracts",
+        "Market",
+        "Shipyard"
+      ]
+    },
+    {
+      "name": "Celestial Crown Iron Outpost",
+      "coordinates": [
+        137,
+        -47
+      ],
+      "facilities": [
+        "Refining"
+      ],
+      "refining_specialty": "Iron",
+      "refining_speed_multiplier": 2
+    },
+    {
+      "name": "Citadel Copper Outpost",
+      "coordinates": [
+        -48,
+        -18
+      ],
+      "facilities": [
+        "Refining"
+      ],
+      "refining_specialty": "Copper",
+      "refining_speed_multiplier": 2
+    },
+    {
+      "name": "Compass Storage Outpost",
+      "coordinates": [
+        -37,
+        46
+      ],
+      "facilities": []
+    },
+    {
+      "name": "Crown Carbon Outpost",
+      "coordinates": [
+        79,
+        -83
+      ],
+      "facilities": [
+        "Refining"
+      ],
+      "refining_specialty": "Carbon",
+      "refining_speed_multiplier": 2
+    },
+    {
+      "name": "Directorate HQ",
+      "coordinates": [
+        0,
+        0
+      ],
+      "facilities": [
+        "Refining",
+        "Printing",
+        "Fabrication",
+        "Contracts",
+        "Market",
+        "Shipyard"
+      ]
+    },
+    {
+      "name": "Frontier Storage Outpost",
+      "coordinates": [
+        8,
+        -39
+      ],
+      "facilities": []
+    },
+    {
+      "name": "Hyperion Forge Copper Outpost",
+      "coordinates": [
+        53,
+        -79
+      ],
+      "facilities": [
+        "Refining"
+      ],
+      "refining_specialty": "Copper",
+      "refining_speed_multiplier": 2
+    },
+    {
+      "name": "Infrared Frontier Copper Outpost",
+      "coordinates": [
+        -54,
+        14
+      ],
+      "facilities": [
+        "Refining"
+      ],
+      "refining_specialty": "Copper",
+      "refining_speed_multiplier": 2
+    },
+    {
+      "name": "Infrared Traverse Silver Outpost",
+      "coordinates": [
+        -80,
+        21
+      ],
+      "facilities": [
+        "Refining"
+      ],
+      "refining_specialty": "Silver",
+      "refining_speed_multiplier": 2
+    },
+    {
+      "name": "Meridian Storage Outpost",
+      "coordinates": [
+        -33,
+        -27
+      ],
+      "facilities": []
+    },
+    {
+      "name": "Meridian Storage Outpost II",
+      "coordinates": [
+        93,
+        -95
+      ],
+      "facilities": [
+        "Refining"
       ]
     },
     {
@@ -5685,10 +5805,123 @@ window.OREFARER_DATA = {
         8
       ],
       "facilities": [
-        "Inventory",
         "Refining",
         "Printing",
-        "Ships"
+        "Fabrication"
+      ]
+    },
+    {
+      "name": "Neutron Confluence Iron Outpost",
+      "coordinates": [
+        -21,
+        46
+      ],
+      "facilities": [
+        "Refining"
+      ],
+      "refining_specialty": "Iron",
+      "refining_speed_multiplier": 2
+    },
+    {
+      "name": "Nova Spire Silver Outpost",
+      "coordinates": [
+        -90,
+        -22
+      ],
+      "facilities": [
+        "Refining"
+      ],
+      "refining_specialty": "Silver",
+      "refining_speed_multiplier": 2
+    },
+    {
+      "name": "Plasma Anchor Copper Outpost",
+      "coordinates": [
+        49,
+        23
+      ],
+      "facilities": [
+        "Refining"
+      ],
+      "refining_specialty": "Copper",
+      "refining_speed_multiplier": 2
+    },
+    {
+      "name": "Plasma Arc Storage Outpost",
+      "coordinates": [
+        -6,
+        53
+      ],
+      "facilities": []
+    },
+    {
+      "name": "Quantum Traverse Storage Outpost",
+      "coordinates": [
+        11,
+        -19
+      ],
+      "facilities": [
+        "Refining",
+        "Printing"
+      ]
+    },
+    {
+      "name": "Relay Carbon Outpost",
+      "coordinates": [
+        45,
+        82
+      ],
+      "facilities": [
+        "Refining"
+      ],
+      "refining_specialty": "Carbon",
+      "refining_speed_multiplier": 2
+    },
+    {
+      "name": "Solar Anchor Silicon Outpost",
+      "coordinates": [
+        16,
+        52
+      ],
+      "facilities": [
+        "Refining"
+      ],
+      "refining_specialty": "Silicon",
+      "refining_speed_multiplier": 2
+    },
+    {
+      "name": "Stellar Spire Storage Outpost",
+      "coordinates": [
+        -19,
+        -33
+      ],
+      "facilities": []
+    },
+    {
+      "name": "Traverse Refining Outpost",
+      "coordinates": [
+        -7,
+        8
+      ],
+      "facilities": [
+        "Refining",
+        "Printing",
+        "Fabrication"
+      ]
+    },
+    {
+      "name": "Veyra HQ",
+      "coordinates": [
+        98,
+        12
+      ],
+      "facilities": [
+        "Refining",
+        "Printing",
+        "Fabrication",
+        "Contracts",
+        "Market",
+        "Shipyard"
       ]
     }
   ],

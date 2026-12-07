@@ -13,3 +13,9 @@ In the game, open your profile’s **Information** tab and select **Copy skills 
 ## Stations and projects
 
 **Stations & Projects** includes historical station observations and an example contribution. Check the in-game map and project board for current locations, facilities and rewards.
+
+## Tools v2.0 preview
+The new recipe browser uses the supplied 0.8 database without changing it. Upload index.html, styles.css, data.js, data.json, core.js, pages.js, calculators.js, cart.js, recipes.js and bootstrap.js together. Run node build.mjs to regenerate the standalone. Recipe display preferences are saved locally. XP estimates are fabrication-only; fee efficiency excludes ingredient costs. Equipment Upgrades lists equipment-input recipes, not a verified upgrade-only classification.
+
+### Theme assets
+Keep `overview-art.webp` and `space-background.webp` beside the source files. `node build.mjs` embeds both in the standalone HTML.

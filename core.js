@@ -4,7 +4,7 @@ let D;
 
 let active = 'Overview';
 
-const sections = ['Overview', 'Resources & Refining', 'Printing', 'Mining Lasers', 'Engines', 'Other Fabrication', 'Ships', 'Stations & Projects', 'Skills & Talents', 'Calculators', 'Shopping Cart'];
+const sections = ['Overview', 'Resources & Refining', 'Printing', 'Mining Lasers', 'Engines', 'Drones', 'Drone Bays', 'Utility Equipment', 'Station Equipment', 'Ships', 'Blueprints', 'Equipment Upgrades', 'Stations & Projects', 'Skills & Talents', 'Calculators', 'Shopping Cart', 'Legacy Content'];
 
 const $ = id => document.getElementById(id);
 
@@ -63,7 +63,7 @@ try {
 catch (e) { }
 
 const save = () => { try {
-    localStorage.setItem(STORE, JSON.stringify({ profile: window.profile, calcs: saved.calcs, cart: saved.cart }));
+    localStorage.setItem(STORE, JSON.stringify({ profile: window.profile, calcs: saved.calcs, cart: saved.cart, recipePrefs: saved.recipePrefs }));
 }
 catch (e) { } };
 
