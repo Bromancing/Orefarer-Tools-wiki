@@ -1,39 +1,15 @@
-# Orefarer Wiki v1.01
+# Orefarer Wiki · Release 0.8
 
-This is the editable, multi-file edition of the Orefarer Wiki.
+Open **Orefarer_Wiki_Standalone_v1.01.html** in your browser to use the wiki offline. You only need that one file. If you have the full folder, you can also open **index.html**.
 
-## Open the wiki
+## Find a recipe or plan a build
 
-Keep all files together in the same folder. Double-click **index.html** to open it in Edge or Chrome. The website uses ordinary local JavaScript files and does not require Python or an internet connection.
+Choose a catalogue section and use its search box to find a material, component, fitting or hull. Under **Ships**, choose a variant to see the matching blueprint and its requirements. Add items to the **Shopping Cart** for a breakdown of materials and processing time.
 
-If your browser blocks local scripts, serve the folder using a local HTTP server, for example `py -m http.server 8000`, then open `http://localhost:8000`.
+## Use your own skills
 
-## Files
+In the game, open your profile’s **Information** tab and select **Copy skills export**. Paste it into the wiki’s **Skills & Talents** page and select **Import skills and talents**. You can also enter levels or XP by hand and plan talent ranks with **+**, **−** and **Apply**. These settings personalize the wiki’s calculators.
 
-- `index.html`: Page structure and script loading.
-- `styles.css`: Visual design, layout, responsive styling.
-- `data.json`: Human-readable game data for editing or importing.
-- `data.js`: The same game data, loaded directly in the browser. When editing data, keep `data.json` and `data.js` synchronized.
-- `core.js`: Shared utilities, settings, cart controls and formatting.
-- `pages.js`: Wiki page rendering and character profile.
-- `calculators.js`: Refining, travel, printing and drone calculators.
-- `cart.js`: Shopping cart and crafting-material breakdown.
-- `bootstrap.js`: Navigation and startup.
+## Stations and projects
 
-## Skills and talents
-
-In **Skills & Talents**, enter skill levels or total XP on the Skills tab. On the Talents tab, use + and − to plan ranks, then select **Apply** to save them to the local calculator profile. Each skill level above one grants a Talent Point. Older saved levels start at the minimum XP for that level.
-
-## Community projects
-
-The outdated project directory was removed. The Stations & Projects page now contains a hypothetical project example explaining the mechanics. It does **not** claim to show currently active projects.
-
-## Notes
-
-- Browser-saved settings use the same key as v12, where the browser permits local storage.
-- Catalogue values and calculator rules use MMO main at `da4a5b5a`. Station records are historical community observations.
-- Edit `data.json` and the source scripts, then run `node build.mjs` to regenerate both `data.js` and the standalone HTML. Node is required only for rebuilding.
-
-## Single-file offline version
-
-Open `Orefarer_Wiki_Standalone_v1.01.html` directly in your browser. It embeds all styles, scripts, and game data. Keep the other files for readable editing and future development.
+**Stations & Projects** includes historical station observations and an example contribution. Check the in-game map and project board for current locations, facilities and rewards.
