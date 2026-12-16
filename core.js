@@ -4,7 +4,7 @@ let D;
 
 let active = 'Overview';
 
-const sections = ['Overview', 'Resources & Refining', 'Printing', 'Mining Lasers', 'Engines', 'Drones', 'Drone Bays', 'Utility Equipment', 'Station Equipment', 'Ships', 'Blueprints', 'Equipment Upgrades', 'Stations & Projects', 'Skills & Talents', 'Calculators', 'Shopping Cart', 'Legacy Content'];
+const sections = ['Overview', 'Advice for New Players / FAQ', 'Resources & Refining', 'Printing', 'Mining Lasers', 'Engines', 'Drones', 'Drone Bays', 'Utility Equipment', 'Station Equipment', 'Ships', 'Blueprints', 'Equipment Upgrades', 'Stations & Projects', 'Skills & Talents', 'Calculators', 'Shopping Cart', 'Legacy Content', 'Patch Notes', 'Talent Optimizer','Mining & Drone Optimizer','Production Efficiency','Talent Allocation Planner'];
 
 const $ = id => document.getElementById(id);
 

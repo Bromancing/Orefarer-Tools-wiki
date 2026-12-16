@@ -24,7 +24,7 @@ function migrateItemNames() {
     if (saved.calcs.recipe === 'Fuel Cartridge') saved.calcs.recipe = 'Liquid Hydrogen Cartridge';
 }
 
-function init(d) { D = d; migrateItemNames(); window.profile = saved.profile && typeof saved.profile === 'object' ? saved.profile : JSON.parse(JSON.stringify(D.character_defaults)); $('nav').innerHTML = sections.map(x => `<button data-page="${esc(x)}">${esc(x)}</button>`).join(''); $('nav').onclick = e => { let p = e.target.dataset.page; if (p) {
+function init(d) { D = d; migrateItemNames(); window.profile = saved.profile && typeof saved.profile === 'object' ? saved.profile : JSON.parse(JSON.stringify(D.character_defaults)); $('nav').innerHTML = sections.filter(x=>!['Talent Optimizer','Mining & Drone Optimizer','Production Efficiency','Talent Allocation Planner'].includes(x)).map(x => `<button data-page="${esc(x)}" class="${x==='Advice for New Players / FAQ'?'subnav':''}">${esc(x)}</button>`).join('') + `<details open class="optimizer-nav"><summary>Talent Optimizers</summary>${['Talent Optimizer','Mining & Drone Optimizer','Production Efficiency','Talent Allocation Planner'].map(x=>`<button class="subnav" data-page="${x}">${x==='Talent Optimizer'?'Travel Optimizer':x}</button>`).join('')}</details>`; $('nav').onclick = e => { let p = e.target.dataset.page; if (p) {
     active = p;
     $('search').value = '';
     draw();

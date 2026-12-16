@@ -753,3 +753,21 @@ nav { background:#111b22; border:1px solid #43505a; border-radius:12px; padding:
 .overview-artwork img { display:block; width:100%; height:auto; }
 .overview-artwork figcaption { padding:9px 14px; color:#c1cbd0; font-size:12px; line-height:1.5; }
 @media(max-width:780px) { body { background-attachment:scroll; } }
+
+/* Production planner inventory controls */
+#cartresults .cart-owned { width: 100px; max-width: 100%; }
+#cartresults td label { display: inline-flex; align-items: center; gap: 7px; }
+#cartresults .cart-check { width: auto; }
+.cart-section{border:1px solid var(--line);border-radius:8px;margin:12px 0;background:rgba(15,22,28,.55)}
+.cart-section>summary{padding:10px 14px;font-size:16px;cursor:pointer;list-style:revert}
+.cart-section-body{padding:0 12px 12px}.owned-controls,.owned-steps{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.owned-steps{margin-top:5px}.owned-steps button,.owned-controls button{padding:4px 6px;font-size:12px}.owned-controls input{width:100px}.cart-completed td{color:#89928f;background:rgba(100,110,110,.10)}.cart-completed td:first-child{text-decoration:line-through}.cart-completed input,.cart-completed button:disabled{opacity:.45;cursor:not-allowed}
+
+.llamanati-discord { display:inline-block; margin-top:8px; padding:7px 13px; border:1px solid var(--gold); border-radius:6px; color:var(--gold); background:#294436; text-decoration:none; font-weight:600; }
+.llamanati-discord:hover, .llamanati-discord:focus-visible { background:#385745; text-decoration:underline; }
+
+header .llamanati-flavor { margin:6px 0 0; font-size:12px; font-style:italic; color:#c1cbd0; }
+.previous-releases { margin:18px 0; border:1px solid var(--line); border-radius:8px; background:#111820; }
+.previous-releases > summary { cursor:pointer; padding:12px 14px; list-style:revert; }
+.previous-releases .overview-artwork { margin:0 12px 12px; }
+nav button.subnav {padding-left:24px;font-size:.9em} .faq-item summary{cursor:pointer;font-weight:600} .faq-item p{line-height:1.6} .fleet-row{align-items:end;margin:8px 0} .op-limit{margin:8px 0}
+.optimizer-nav summary{cursor:pointer;padding:10px;font-weight:700;color:#d5dfd8}.optimizer-nav button{display:block;width:100%}.faq-item p{white-space:pre-line}
