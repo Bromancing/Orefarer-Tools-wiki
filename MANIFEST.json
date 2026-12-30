@@ -1,12 +1,14 @@
 {
-  "release": "2.12",
+  "release": "2.13",
   "gameVersion": "0.10.3",
-  "faqSource": "v2.11; byte-for-byte unchanged",
+  "faqSource": "v2.12; byte-for-byte unchanged",
   "verification": {
     "mathCatalogGroups": 76,
     "randomizedHaulingCases": 120,
-    "browserChecks": 63,
-    "navigationSections": 28
+    "existingBrowserChecks": 63,
+    "anchorBrowserChecks": 27,
+    "navigationSections": 28,
+    "environment": "Standalone Chromium with storage and clipboard fixtures; no live GitHub deployment"
   },
   "files": [
     {
@@ -16,13 +18,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 8550,
-      "sha256": "d07ca7a371c7b31ebaa86c8494ea003882f560c52fd462a60190f9e37a91c0be"
+      "bytes": 9086,
+      "sha256": "a7dcde1da3cfa9b8d3c36675c652df3a9cbcb3a7979fad794430229153932c3e"
     },
     {
-      "path": "Orefarer_Wiki_Standalone_v2.12.html",
-      "bytes": 1317918,
-      "sha256": "ad6792d9ae5f279c7c35bb2889704c44fdc1fb0035ba8cd93c0a91f3aa6a2cfe"
+      "path": "Orefarer_Wiki_Standalone_v2.13.html",
+      "bytes": 1327891,
+      "sha256": "534883141405c55d755f39b15ce6c226136ac64e8385d4a8f0c03a443b498f7b"
     },
     {
       "path": "PATCH_NOTES_0.10.3.md",
@@ -31,8 +33,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8929,
-      "sha256": "43e9f7bce8b2ffe35e1c381eaee8db3f02af9754622254d8c3b7208880233c61"
+      "bytes": 9757,
+      "sha256": "b9af118611d06e0bf2c99cc2ab50fbb2f6304acb50f991484c7c96eeb1eac55a"
     },
     {
       "path": "advice.js",
@@ -40,14 +42,19 @@
       "sha256": "5883f424d7aac510cb07c2f2b2b813e71a8e2b997fe7786876f01e705af229d4"
     },
     {
+      "path": "anchors.js",
+      "bytes": 7897,
+      "sha256": "d15b9047c63cdd6b31394f84dff3c0a5f298cf1cdda97104ad9d079af37f6e92"
+    },
+    {
       "path": "bootstrap.js",
-      "bytes": 4838,
-      "sha256": "ff8efc4d922dc6544ba4682a872f44436f5ca724979a77ebdbd43f7a627bada7"
+      "bytes": 4821,
+      "sha256": "63cd0e748d667792cf6813fd16f194b0982c4c3f360898eaea9188d0984b9082"
     },
     {
       "path": "build.mjs",
       "bytes": 824,
-      "sha256": "90fa4792e669aa3d6aaaa3d7cd85d4fe58834a6a37e37ac9563980e0a3007de4"
+      "sha256": "220ebebac16ac67c4a3a522f8d43fb6b568b0d6257b3978c99c9a076eaed66d4"
     },
     {
       "path": "calculators.js",
@@ -72,17 +79,17 @@
     {
       "path": "data.js",
       "bytes": 727766,
-      "sha256": "363fd0b918672a1b3f2b59fabd2e3ad51a4135df21723c631e1d4cf4c20f796c"
+      "sha256": "346bfe29f01c4554b7785c81dfc2590b4a107821b42046b246b2fba0d776179e"
     },
     {
       "path": "data.json",
       "bytes": 1001889,
-      "sha256": "375ca7ae57b1a5c3f04d3c6d305d97ea1e100b655baead6e4faec4239d494851"
+      "sha256": "64e16ac57cae1f6b4b26f85444d9631714a448f80d9bb81c0cbe5183f7d48fd8"
     },
     {
       "path": "index.html",
-      "bytes": 1577,
-      "sha256": "8efc5dbe3a23fad2eb76cc4f6e2335079ca663425f59e0035b568fcc996e71c1"
+      "bytes": 1707,
+      "sha256": "d4a55acdd9d8a986eebb2fd54a2610ca837e1af965aadfc5188a34048030f503"
     },
     {
       "path": "mechanics.js",
@@ -101,8 +108,8 @@
     },
     {
       "path": "pages.js",
-      "bytes": 18970,
-      "sha256": "73c20065ce0af3c1d325e3030b3c87694aecd478592e67820b919bc6bb1e1ce9"
+      "bytes": 19332,
+      "sha256": "3e3f2c8b56e6b3ddfc4468dc72adbf1d3265ccbe499b436d77f7a8994f44f6a7"
     },
     {
       "path": "profitability.js",
@@ -111,8 +118,8 @@
     },
     {
       "path": "recipes.js",
-      "bytes": 16430,
-      "sha256": "66058b7df4810069dc2969542757c8f3284492425ca4ddce761d47211553218a"
+      "bytes": 16720,
+      "sha256": "f6e2dc260e41606bdc55c5a072ef75d52be8cb6491ffc70dd6c1fc796a65e317"
     },
     {
       "path": "space-background.webp",
@@ -121,13 +128,23 @@
     },
     {
       "path": "styles.css",
-      "bytes": 20115,
-      "sha256": "745741b2b4a6489381f435071c05988658074ca70e31bdca2617c1150213a576"
+      "bytes": 21451,
+      "sha256": "4e3bed725298adb2cf433bc63c62a062ecaf9d37ababc5eb00d79d8cd2a16eb0"
     },
     {
       "path": "tests/TEST_REPORT.md",
-      "bytes": 5273,
-      "sha256": "617c26c98a7ae8f2dad67da09159f29c1c9c7119833919882758b54f7aaded01"
+      "bytes": 5953,
+      "sha256": "5d34a49f67647e4cfb05bd3d9377648fa7808275e1eea25e5585e6f93bdf700c"
+    },
+    {
+      "path": "tests/anchors-browser.test.py",
+      "bytes": 5750,
+      "sha256": "e9c43403ad620b23d00a148df6e841a062325326facc19027fa4b2b45e627c86"
+    },
+    {
+      "path": "tests/anchors-results.json",
+      "bytes": 1023,
+      "sha256": "16397a2a46edc18243b4b652572fc35999d549624cd3d0c1b4f0397b0aa6458f"
     },
     {
       "path": "tests/browser-results.json",
@@ -137,7 +154,7 @@
     {
       "path": "tests/browser.test.py",
       "bytes": 13310,
-      "sha256": "f4dd782e1e3601728d0a7a61ebcf621b7b7d382268aa89401f6ff57544533328"
+      "sha256": "8d17690b57b84757e6bb7006e59c088d6469da3ee1cd10306490c84bc68ef779"
     },
     {
       "path": "tests/math-results.json",
@@ -162,7 +179,7 @@
     {
       "path": "tests/patch-0103-browser.test.py",
       "bytes": 8842,
-      "sha256": "9b7de54668e3e4a62705b36fb616393bb42996436431dbb82c847c0481029001"
+      "sha256": "a366722f386b71fbec744a1670846167d7b534c5a3630958bf4e618b289f0d13"
     },
     {
       "path": "tests/patch-0103-results.json",
@@ -177,7 +194,7 @@
     {
       "path": "tests/profitability-browser.test.py",
       "bytes": 4648,
-      "sha256": "3b3ad0b1afabbc493999735f3daae30670914ccf333f1de9ef28605351e47d7c"
+      "sha256": "1bca8e3b46e247bf5c43d0ca007ea58d510f23849584dee0fd7c6f0b621eda98"
     },
     {
       "path": "tools/apply_patch_0103.py",
@@ -192,7 +209,7 @@
     {
       "path": "updates.js",
       "bytes": 35862,
-      "sha256": "e399dc56edd16c4b9cf48b21d8b2957929d04e0fcd0d7cf15bf3c14ad45ce87c"
+      "sha256": "0d13c26b1615fde925ef8f7e82bd4c75c783441a0e44fb0e7c6b8940081c73e9"
     },
     {
       "path": "wiki-menu.png",

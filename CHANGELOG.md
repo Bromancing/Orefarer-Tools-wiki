@@ -1,3 +1,12 @@
+# Orefarer Tools 2.13 - Game 0.10.3
+
+- Name-based hash links for all sidebar pages, section headings, recipes, specialized ship variants, FAQ questions, resources, stations, skills and talents.
+- Copy-link icons and permanent ingredient links; direct routes open the necessary menu, tier tab and expandable entry. Browser history supports Back and Forward.
+- Calculator inputs, recipes, sidebar grouping and FAQ source are unchanged.
+- No live deployment; future renames should preserve link slugs or add aliases.
+
+## Previous release
+
 # Orefarer Tools 2.12 - Game 0.10.3
 
 - Recreated the Ecind Market & Project Profitability calculator from recovered Preview 7 requirements and current recipes; the actual prototype file was unavailable.

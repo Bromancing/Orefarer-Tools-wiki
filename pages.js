@@ -18,6 +18,7 @@ function render() {
     $('content').innerHTML = unit(s || '<p>No matching entries.</p>');
     addPageContents();
     if (active === 'Overview') insertPreviousReleases();
+    wikiDecorate();
     if (active === 'Skills & Talents')
         bindProfile();
     if (active === 'Calculators')
@@ -62,7 +63,7 @@ function render() {
         }
     });
     document.querySelectorAll('[data-expand]').forEach(b => b.onclick = () => { let area = b.closest('.panel'); area.querySelectorAll('details.recipe').forEach(d => d.open = b.dataset.expand === 'all'); });
-    document.querySelectorAll('[data-goto]').forEach(a => a.onclick = e => { e.preventDefault(); active = a.dataset.goto; $('search').value = ''; draw(); });
+    document.querySelectorAll('[data-goto]').forEach(a => { if(a.tagName==='A')a.href=wikiHref(a.dataset.goto); a.onclick = e => { if(a.tagName==='A'&&(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey))return; e.preventDefault(); wikiNavigate(a.dataset.goto); }; });
 }
 
 function bindCartControls(root) {
@@ -328,10 +329,10 @@ function addPageContents() {
     const headings = [...root.querySelectorAll('.panel > h2')];
     if (!headings.length) return;
     const links = headings.map((h,i)=>{
-        h.parentElement.id = 'section-'+i;
-        return `<tr><td><a href="#section-${i}">${esc(h.textContent)}</a></td></tr>`;
+        return `<tr><td><a href="${esc(wikiHref(active,h.textContent))}" data-wiki-section="${esc(wikiEntrySlug(active,h.textContent))}">${esc(h.textContent)}</a></td></tr>`;
     });
     root.insertAdjacentHTML('afterbegin', `<div class="page-contents"><strong>On this page</strong><table>${links.join('')}</table></div>`);
+    root.querySelectorAll('[data-wiki-section]').forEach(a=>a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();wikiNavigate(active,a.dataset.wikiSection);});
 }
 /** Archive previous major release banners at the bottom of Overview. */
 function insertPreviousReleases() {

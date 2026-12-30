@@ -1,3 +1,13 @@
+# v2.13 verification
+
+- 76 math/catalog test groups passed, including 120 randomized hauling cases.
+- 63 existing browser regression checks passed.
+- 27 new anchor browser checks passed, including direct startup, nested routes, filter adjustment, specialization, all recipe layouts, copy action, back/forward, mobile and invalid links.
+- FAQ source and all game data except release label compared unchanged against v2.12.
+- Tests use Chromium with inlined standalone HTML, simulated Web Storage and a clipboard fallback fixture. Local HTTP/file navigation was blocked by the environment; no live GitHub Pages or real clipboard permission test was performed.
+
+## Previous release
+
 # v2.12 verification
 
 - 53 baseline math/catalog groups passed (including 120 deterministic randomized hauling simulations).

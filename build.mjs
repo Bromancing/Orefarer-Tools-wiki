@@ -9,4 +9,4 @@ const page = read('index.html')
     .replace(/<link href="styles.css" rel="stylesheet"\s*\/>/, () => '<style>\n' + embedArtwork(read('styles.css')) + '</style>')
     .replace(/<script defer="" src="([\w.-]+\.js)">\s*<\/script>/g,
         (_, path) => '<script>\n' + embedArtwork(read(path)).replace(/<\/script/gi, '<\\/script') + '</script>');
-writeFileSync(file('Orefarer_Wiki_Standalone_v2.12.html'), page.trimEnd() + '\n');
+writeFileSync(file('Orefarer_Wiki_Standalone_v2.13.html'), page.trimEnd() + '\n');

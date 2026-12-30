@@ -64,8 +64,8 @@ function init(d) {
     ];
     const labels={'Talent Optimizer':'Travel Optimizer'};
     $('nav').innerHTML=groups.map(([name,pages,open])=>`<details class="nav-group" ${open?'open':''}><summary>${esc(name)}</summary>${pages.map(x=>`<button class="subnav" data-page="${esc(x)}">${esc(labels[x]||x)}</button>`).join('')}</details>`).join('');
-    $('nav').onclick=e=>{const p=e.target.dataset.page;if(p){active=p;$('search').value='';draw();}};
-    $('search').oninput=render;draw();
+    $('nav').onclick=e=>{const p=e.target.dataset.page;if(p){wikiNavigate(p);}};
+    $('search').oninput=render;wikiBind();
 }
 if(window.OREFARER_DATA)init(window.OREFARER_DATA);
 else fetch('data.json').then(r=>{if(!r.ok)throw Error('Data unavailable');return r.json();}).then(init).catch(()=>{$('content').innerHTML='<section class="panel"><h2>Could not load database</h2><p>Use the supplied standalone HTML or keep data.js beside index.html.</p></section>';});

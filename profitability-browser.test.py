@@ -2,11 +2,11 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 import shutil,json
 ROOT=Path(__file__).resolve().parent.parent
-source=(ROOT/'Orefarer_Wiki_Standalone_v2.12.html').read_text()
+source=(ROOT/'Orefarer_Wiki_Standalone_v2.13.html').read_text()
 fixture='<script>window.__testStore={};Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem:k=>window.__testStore[k]??null,setItem:(k,v)=>window.__testStore[k]=String(v),removeItem:k=>delete window.__testStore[k]}});</script>'
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which('chromium'),headless=True,args=['--no-sandbox']);p=b.new_page(viewport={'width':1440,'height':1000});errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.set_content(source.replace('<head>','<head>'+fixture,1),wait_until='load')
- assert p.evaluate('D.version')=='2.12'
+ assert p.evaluate('D.version')=='2.13'
  assert p.locator('nav .nav-group').count()==7
  assert p.locator('nav button').count()==28
  assert p.locator('nav summary').filter(has_text='Talent Optimizers (experimental)').count()==1

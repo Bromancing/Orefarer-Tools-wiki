@@ -12,7 +12,7 @@ def record(name):
     results.append({'name':name,'status':'passed'});print('PASS',name)
 def near(a,b,tol=1e-6):
     assert abs(a-b)<tol,(a,b)
-source=(ROOT/'Orefarer_Wiki_Standalone_v2.12.html').read_text()
+source=(ROOT/'Orefarer_Wiki_Standalone_v2.13.html').read_text()
 D=json.loads((ROOT/'data.json').read_text())
 def html(seed=None):
     store={'orefarer-wiki-v3':json.dumps(seed)} if seed else {}

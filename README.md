@@ -1,21 +1,27 @@
-# Orefarer Tools / Wiki 2.12
+# Orefarer Tools / Wiki 2.13
 
 Updated for **Orefarer 0.10.3** using the supplied 0.10.2 client plus seven developer releases through 0.10.3. The 0.10.3 notes are an explicit data/rules overlay, not a new client extraction. The corrected FAQ is unchanged. This is a static community tool, not an account integration or a live server data feed.
 
 ## Open it
 
-The simplest option is `Orefarer_Wiki_Standalone_v2.12.html`. Download it, then open it in a modern browser. It contains the styles, data, scripts, and artwork in one file. No game login is needed.
+The simplest option is `Orefarer_Wiki_Standalone_v2.13.html`. Download it, then open it in a modern browser. It contains the styles, data, scripts, and artwork in one file. No game login is needed.
 
 For the multi-file site, keep `index.html`, the JavaScript files, `styles.css`, and the three image assets together. Open `index.html`, or serve the directory with `python -m http.server 8000`. The site loads `data.js` without requiring a server-side application.
 
 ## Update GitHub Pages
 
 1. Back up the current repository or make a separate branch.
-2. Extract the ZIP. Copy the **contents** of the `Orefarer-Tools-v2.12` folder into the repository directory that currently contains `index.html`. Do not put another nested folder in front of the site.
+2. Extract the ZIP. Copy the **contents** of the `Orefarer-Tools-v2.13` folder into the repository directory that currently contains `index.html`. Do not put another nested folder in front of the site.
 3. Commit the changed files and let the repository's existing Pages deployment run. This package does not change repository settings or publish anything by itself.
-4. Open the hosted page and refresh cached files if necessary. The header should show **Tools v2.12 / Game 0.10.3**.
+4. Open the hosted page and refresh cached files if necessary. The header should show **Tools v2.13 / Game 0.10.3**.
 
 The old `optimizer.js` is no longer loaded. Older standalone releases are not bundled. Preserve any old release files in your repository only when you deliberately want an archive.
+
+## Share a wiki link
+
+Click the small chain-link icon beside a heading, recipe, FAQ question, station, skill or talent. The address bar updates and the link is copied when the browser allows it. The icon by **On this page** copies a link to the current page. On the hosted site these URLs can be shared in Discord; the standalone file produces local file URLs instead. Opening a deep link selects the relevant sidebar category and recipe tab, adjusts conflicting filters, opens the entry and scrolls to it. Back and Forward work between visited routes. Links point to entries, not to personal calculator inputs or cart contents. Keep existing slugs when renaming entries in future releases.
+
+Examples: `#ships/porter-iii`, `#blueprints/porter-iii-blueprint`, `#calculators/travel`, `#faq/reset-talents`, `#patch-notes/0.10.3`.
 
 ## Settings and migration
 

@@ -7,7 +7,7 @@ OUT=ROOT/'tests';SHOTS=OUT/'screenshots';SHOTS.mkdir(exist_ok=True)
 results=[]
 def record(name):
     results.append({'name':name,'status':'passed'});print('PASS',name)
-source=(ROOT/'Orefarer_Wiki_Standalone_v2.12.html').read_text()
+source=(ROOT/'Orefarer_Wiki_Standalone_v2.13.html').read_text()
 fixture='<script>window.__testStore={};Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem:k=>window.__testStore[k]??null,setItem:(k,v)=>window.__testStore[k]=String(v),removeItem:k=>delete window.__testStore[k]}});</script>'
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which('chromium'),headless=True,args=['--no-sandbox'])
