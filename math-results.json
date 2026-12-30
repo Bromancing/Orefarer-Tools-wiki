@@ -1,0 +1,218 @@
+{
+  "groups": 53,
+  "randomizedSimulationCases": 120,
+  "results": [
+    {
+      "name": "Active engine catalog has one unfueled engine per tier",
+      "status": "passed"
+    },
+    {
+      "name": "T3/T4 engine baseline equal but tier mismatch is retained",
+      "status": "passed"
+    },
+    {
+      "name": "Normal travel without printing UI",
+      "status": "passed"
+    },
+    {
+      "name": "Partial engine tune exhausts during a trip",
+      "status": "passed"
+    },
+    {
+      "name": "Piloting increases speed, not subtracts time",
+      "status": "passed"
+    },
+    {
+      "name": "Fittings and compounded Heavy Hauler",
+      "status": "passed"
+    },
+    {
+      "name": "Impossible fittings and oversized engine rejected",
+      "status": "passed"
+    },
+    {
+      "name": "Integrated Wayfarer baseline used",
+      "status": "passed"
+    },
+    {
+      "name": "Click limits retained",
+      "status": "passed"
+    },
+    {
+      "name": "Slingshot leg limit and separate queue delay",
+      "status": "passed"
+    },
+    {
+      "name": "T4 Slingshot range same as T3",
+      "status": "passed"
+    },
+    {
+      "name": "Slingshot strict acceleration thresholds and override",
+      "status": "passed"
+    },
+    {
+      "name": "Zero-distance trip costs no coin",
+      "status": "passed"
+    },
+    {
+      "name": "Crystal formula at 10% purity",
+      "status": "passed"
+    },
+    {
+      "name": "Crystal formula at 20% purity",
+      "status": "passed"
+    },
+    {
+      "name": "Crystal formula at 30% purity",
+      "status": "passed"
+    },
+    {
+      "name": "Crystal formula at 40% purity",
+      "status": "passed"
+    },
+    {
+      "name": "Crystal formula at 50% purity",
+      "status": "passed"
+    },
+    {
+      "name": "Crystal formula at 60% purity",
+      "status": "passed"
+    },
+    {
+      "name": "Crystal formula at 70% purity",
+      "status": "passed"
+    },
+    {
+      "name": "Crystal formula at 80% purity",
+      "status": "passed"
+    },
+    {
+      "name": "Crystal formula at 90% purity",
+      "status": "passed"
+    },
+    {
+      "name": "Crystal formula at 100% purity",
+      "status": "passed"
+    },
+    {
+      "name": "Crystal expected count differs from at-least-one probability",
+      "status": "passed"
+    },
+    {
+      "name": "Crystal low-purity floor and fractional raw input",
+      "status": "passed"
+    },
+    {
+      "name": "T3 purifier example retains 88% and quality rounds to four decimals",
+      "status": "passed"
+    },
+    {
+      "name": "T4 purifier does not create useful ore",
+      "status": "passed"
+    },
+    {
+      "name": "All tuning roll probabilities sum to one",
+      "status": "passed"
+    },
+    {
+      "name": "Normal or better on first roll",
+      "status": "passed"
+    },
+    {
+      "name": "Rare or better odds include all higher outcomes",
+      "status": "passed"
+    },
+    {
+      "name": "Epic expectation, current-target stop and used equipment",
+      "status": "passed"
+    },
+    {
+      "name": "No-attempt tuning run has no chance or cost",
+      "status": "passed"
+    },
+    {
+      "name": "Baseline drone throughput, fuel range and sustainable distance",
+      "status": "passed"
+    },
+    {
+      "name": "Drone fuel efficiency and mixed-range exclusion",
+      "status": "passed"
+    },
+    {
+      "name": "Drone with a load larger than the cargo is excluded",
+      "status": "passed"
+    },
+    {
+      "name": "No-drone cargo filling and mining pause",
+      "status": "passed"
+    },
+    {
+      "name": "Event simulation respects full loads and conservation",
+      "status": "passed"
+    },
+    {
+      "name": "Tuning depletion is based on raw extraction before purifier",
+      "status": "passed"
+    },
+    {
+      "name": "Zero-distance transport and initial cargo",
+      "status": "passed"
+    },
+    {
+      "name": "Deterministic randomized simulation conservation",
+      "status": "passed"
+    },
+    {
+      "name": "Market both fees discounted and rounded",
+      "status": "passed"
+    },
+    {
+      "name": "Break-even preserves cost after both fees",
+      "status": "passed"
+    },
+    {
+      "name": "Recovery cap, fractional floors and matching leftovers",
+      "status": "passed"
+    },
+    {
+      "name": "Current Buscador matches Delver except cargo/utility and faction",
+      "status": "passed"
+    },
+    {
+      "name": "Container capacities and packed volume",
+      "status": "passed"
+    },
+    {
+      "name": "T4 Drone Bay 1 and cargo expansion recipe updates",
+      "status": "passed"
+    },
+    {
+      "name": "Station design package uses 50 m3, 15 minutes, 15 credits",
+      "status": "passed"
+    },
+    {
+      "name": "T3 package reproduces user price example",
+      "status": "passed"
+    },
+    {
+      "name": "Blueprint copying times match model family",
+      "status": "passed"
+    },
+    {
+      "name": "Every active recipe dependency resolves and fees use base time",
+      "status": "passed"
+    },
+    {
+      "name": "All active component dependency graphs are acyclic",
+      "status": "passed"
+    },
+    {
+      "name": "Ships and containers have zero construction fee",
+      "status": "passed"
+    },
+    {
+      "name": "Baseline profile includes all 11 skills at level one",
+      "status": "passed"
+    }
+  ]
+}

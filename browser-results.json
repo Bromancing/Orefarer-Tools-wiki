@@ -1,0 +1,130 @@
+{
+  "checks": 30,
+  "pages": 28,
+  "storageFixture": true,
+  "inlineStandalone": true,
+  "mobileOverflow": [],
+  "results": [
+    {
+      "name": "All 28 navigation pages render without JavaScript errors",
+      "status": "passed"
+    },
+    {
+      "name": "Printing reproduces T3 package and 25-pack user pricing",
+      "status": "passed"
+    },
+    {
+      "name": "Printing rejects oversized batch",
+      "status": "passed"
+    },
+    {
+      "name": "Station specialization and local ore printing update together",
+      "status": "passed"
+    },
+    {
+      "name": "T4 normal travel and lower-tier engine penalty",
+      "status": "passed"
+    },
+    {
+      "name": "Engine tuning changes travel speed",
+      "status": "passed"
+    },
+    {
+      "name": "Slingshot out-of-range validation",
+      "status": "passed"
+    },
+    {
+      "name": "Coordinate distance calculation supports negative coordinates",
+      "status": "passed"
+    },
+    {
+      "name": "Lower-tier laser has no mismatch penalty; T4 purifier retains correct volume",
+      "status": "passed"
+    },
+    {
+      "name": "Impossible mining utility loadout is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "Out-of-range drones are excluded with warnings",
+      "status": "passed"
+    },
+    {
+      "name": "Crystal probability and expected count are separate",
+      "status": "passed"
+    },
+    {
+      "name": "Partly used tuning can restore charge and unused target stops",
+      "status": "passed"
+    },
+    {
+      "name": "Container cart recipe and separate blueprint supply",
+      "status": "passed"
+    },
+    {
+      "name": "Specialized hull and container construction fees remain zero",
+      "status": "passed"
+    },
+    {
+      "name": "Cart ore-quality settings work when cart inputs are not on screen",
+      "status": "passed"
+    },
+    {
+      "name": "Production optimizer imports remaining cart work and runs",
+      "status": "passed"
+    },
+    {
+      "name": "Blueprint copying fees are not discounted by Industrialist",
+      "status": "passed"
+    },
+    {
+      "name": "Owned refined materials remove their dependencies without removing printing work",
+      "status": "passed"
+    },
+    {
+      "name": "Owned finished print removes all remaining production work",
+      "status": "passed"
+    },
+    {
+      "name": "Container next-tier upgrade and capped scrap recovery",
+      "status": "passed"
+    },
+    {
+      "name": "Skills import accepts new talents and archives retired fields",
+      "status": "passed"
+    },
+    {
+      "name": "Current talent categories render after profile import",
+      "status": "passed"
+    },
+    {
+      "name": "All four talent optimizer pages produce recommendations",
+      "status": "passed"
+    },
+    {
+      "name": "Fabricator XP planner recomputes target requirements",
+      "status": "passed"
+    },
+    {
+      "name": "Settings backup downloads valid JSON",
+      "status": "passed"
+    },
+    {
+      "name": "Settings backup imports without a network request",
+      "status": "passed"
+    },
+    {
+      "name": "Old saved cart, owned items, profile and original backup survive migration",
+      "status": "passed"
+    },
+    {
+      "name": "All 28 sections avoid page-wide horizontal overflow at 390 pixels",
+      "status": "passed"
+    },
+    {
+      "name": "No browser JavaScript errors during interaction checks",
+      "status": "passed"
+    }
+  ],
+  "javascriptErrors": []
+}

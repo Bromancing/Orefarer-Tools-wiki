@@ -1,152 +1,148 @@
-/* Orefarer Wiki v13 — calculators.js */
-
-function laserOptions() { let ores = [...new Set(D.mining_lasers.map(x => x.ore))].sort((a, b) => oreOrder(a) - oreOrder(b)); return ores.map(ore => { let arr = D.mining_lasers.filter(x => x.ore === ore).sort((a, b) => a.tier - b.tier || ({ Standard: 0, fuel: 1, nuclear: 2 }[a.variant] - { Standard: 0, fuel: 1, nuclear: 2 }[b.variant])); return `<optgroup label="${esc(ore)}">${arr.map(x => `<option value="${esc(x.name)}"${selected('laser', x.name)}>${esc(x.tier===1&&!/^T1\b/.test(x.name)?'T1 '+x.name:x.name)}</option>`).join('')}</optgroup>`; }).join(''); }
-
-function calcUI() { let recipes = D.printing.slice().sort(sortName), drones = D.drone_specs.slice().sort(sortName); let field = (id, label, value) => `<label>${label}<input id="${id}" type="number" value="${stored(id, value)}" ${['x1', 'y1', 'x2', 'y2'].includes(id) ? '' : 'min="0"'}></label>`; let choose = (id, arr) => `<select id="${id}">${arr.map(x => `<option value="${esc(x.name)}"${selected(id, x.name)}>${esc(x.name)}</option>`).join('')}</select>`; return panel('Ore refining cost', `<div class="fields">${field('ore', 'Ore quantity m³', 100)}${field('quality', 'Quality %', 15)}${field('oreprice', 'Ore price c/m³', 3.98)}</div>${resetButton('ore')}<div id="oreout" class="result"></div>`) + panel('Printing and market', `<div class="fields"><label>Printed item${choose('recipe', recipes)}</label>${field('materialcost', 'Average refined material cost c/m³', 30)}${field('listing', 'Market listing price (c) for profit', 500)}</div>${resetButton('printing')}<div id="printout" class="result"></div>${info('Average material cost is an approximation; all refined inputs currently use the same price.')}`) + panel('Travel', `<div class="fields">${field('x1', 'Start X', 0)}${field('y1', 'Start Y', 0)}${field('x2', 'End X', 3)}${field('y2', 'End Y', 4)}${field('travelDistance', 'Distance (or enter coordinates)', 5)}<label>Piloted ship${choose('travelHull', D.ships.filter(ship => !ship.remote_only))}</label><label>Engine<select id="travelengine"></select></label>${field('travelFuel', 'Loaded matching cartridge charge (100% per full cartridge)', 100)}${field('expansions', 'Fitted Cargo Expansions', 0)}${field('tanks', 'Fitted Auxiliary Fuel Tanks', 0)}</div>${resetButton('travel')}<div id="travelout" class="result"></div>${info('Travel uses straight-line distance. Fuel consumption and engine speed use the fitted hull and the charge available at departure.')}`) + panel('Infinite mining / sustainable drone hauling', `<p>Maximum ship-to-station distance where drone hauling matches mining output.</p>${info('A steady-state model: drones fly round trips and refuel at the ship or station. Fuel availability, turnaround timing and cargo buffering may affect actual results. Before launch the tank must cover the full round trip.')}<div id="laserresource" class="mining-resource-title"></div><div class="fields"><label>Mining laser<select id="laser">${laserOptions()}</select></label><label>Resource being mined<select id="minedore"></select></label>${field('bayCapacity', 'Total drone bay capacity', 2)}${field('shipcargo', 'Ship cargo capacity m³', 120)}${field('droneDistance', 'Distance from station', 5)}${field('miningPurity', 'Ore purity %', 25)}<label>Ship tier<select id="droneTier"><option value="1"${selected('droneTier', '1')}>T1</option><option value="2"${selected('droneTier', '2')}>T2</option><option value="3"${selected('droneTier', '3')}>T3</option><option value="4"${selected('droneTier', '4')}>T4</option></select></label></div>${fleetUI()}${resetButton('drone')}<div id="droneout" class="result"></div><div id="dronedetails" class="subresult"></div>${info('Drone Operator talent changes drone speed, while its skill level changes the control limit. Drones refuel as needed at either endpoint. The estimate uses one removable laser and assumes a compatible fitted drone bay.')}`); }
-
-function syncMinedOre() { let laser = D.mining_lasers.find(x => x.name === $('laser')?.value); let ore = $('minedore'); if (!laser || !ore)
-    return; let current = ore.value || saved.calcs.minedore; let allowed = laser.targets; ore.innerHTML = allowed.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join(''); ore.value = allowed.includes(current) ? current : laser.ore; saved.calcs.minedore = ore.value; let display = $('laserresource'); if (display)
-    display.textContent = 'Resource being mined: ' + ore.value; }
-
+/* Calculator controls. All arithmetic shared with the optimizers lives in mechanics.js. */
+const M = OrefarerMath;
+function calcField(id,label,value,attrs='') {
+    return `<label>${label}<input data-calc id="${id}" type="number" ${attrs.includes('min=')?'':'min="0"'} ${attrs.includes('step=')?'':'step="any"'} value="${stored(id,value)}" ${attrs}></label>`;
+}
+function calcSelect(id,label,values,def) {
+    const current=saved.calcs[id]??def;
+    return `<label>${label}<select data-calc id="${id}">${values.map(x=>{const v=typeof x==='string'?x:x.value;return `<option value="${esc(v)}" ${String(current)===String(v)?'selected':''}>${esc(typeof x==='string'?x:x.label)}</option>`;}).join('')}</select></label>`;
+}
+function raritySelect(id,label,def=0) {return calcSelect(id,label,D.tuning.rarities.map(x=>({value:x.rank,label:x.name})),def);}
+function laserOptions() {
+    const ores=[...new Set(D.mining_lasers.map(x=>x.ore))].sort((a,b)=>oreOrder(a)-oreOrder(b)||a.localeCompare(b));
+    return ores.map(ore=>`<optgroup label="${esc(ore)}">${D.mining_lasers.filter(x=>x.ore===ore).sort((a,b)=>a.tier-b.tier).map(x=>`<option value="${esc(x.name)}"${selected('laser',x.name)}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
+}
+function travelPanel() {
+    const hulls=D.ships.filter(x=>x.category==='Ships'&&!x.remote_only).sort(sortName);
+    return panel('Travel',`<p>Normal flight includes hull speed, engine tier, fittings, Piloting and tuning. Slingshot mode calculates one direct station-to-station leg, not a route through the network.</p><div class="fields">
+    ${['x1','y1','x2','y2'].map((id,i)=>`<label>${['Start X','Start Y','End X','End Y'][i]}<input data-calc id="${id}" type="number" step="1" value="${stored(id,[0,0,3,4][i])}"></label>`).join('')}
+    ${calcField('travelDistance','Distance (or enter coordinates)',5)}
+    ${calcSelect('travelHull','Piloted ship',hulls.map(x=>x.name),'Delver I')}
+    <label>Engine<select data-calc id="travelengine"></select></label>
+    ${calcSelect('travelMode','Travel mode',[{value:'engine',label:'Engine flight'},{value:'slingshot',label:'Slingshot leg'}],'engine')}
+    ${calcField('expansions','Fitted Cargo Expansions',0,'step="1"')}${calcField('tanks','Fitted Auxiliary Fuel Tanks',0,'step="1"')}
+    ${raritySelect('engineTuning','Engine tuning')}${calcField('engineTuneRemaining','Tuning distance remaining',1000)}
+    </div><details class="advanced"><summary>Slingshot options</summary><div class="fields">
+    ${calcSelect('slingshotBoost','Acceleration',[{value:5,label:'5x / 1 Silver Coin'},{value:7.5,label:'7.5x / 3 Silver Coins'},{value:10,label:'10x / 6 Silver Coins'}],5)}
+    ${calcField('slingshotBase','In-game Slingshot base s/distance (0 = estimate)',0)}${calcField('slingshotQueue','Queue delay in seconds',0)}
+    </div><p class="small muted">The client uses a server-provided base engine time for Slingshots. The default estimates it from hull, tier and fittings, without Piloting or tuning. Enter the actual base value to override. Higher accelerations require base times strictly above 60 or 120 s/distance. The distance cap remains unchanged.</p></details>
+    ${resetButton('travel')}<div id="travelout" class="result" aria-live="polite"></div>`);
+}
+function miningPanel() {
+    const hulls=D.ships.filter(x=>x.category==='Ships'&&x.mining_mounts).sort(sortName);
+    return panel('Mining and sustainable drone hauling',`<p>Compare extraction, purified cargo and drone transport. The selected stream is modeled separately from any other resource or random dust.</p><div class="fields">
+    ${calcSelect('miningHull','Mining ship',hulls.map(x=>x.name),'Delver I')}
+    <label>Mining laser<select data-calc id="laser">${laserOptions()}</select></label><label>Resource<select data-calc id="minedore"></select></label>
+    ${calcSelect('miningSpecialized','Specialized hull laser',[{value:'no',label:'No'},{value:'yes',label:'Yes / +25%'}],'no')}
+    ${calcField('miningExpansions','Cargo Expansions fitted',0,'step="1"')}
+    ${calcField('shipcargo','Usable ship cargo (m3, editable)',120)}${calcField('initialCargo','Starting cargo (m3)',0)}
+    ${calcField('miningPurity','Ore purity (%)',25,'max="100"')}
+    ${calcSelect('purifierTier','Ore Purifier',[{value:0,label:'None'},{value:3,label:'T3 / 15% of waste'},{value:4,label:'T4 / 20% of waste'}],0)}
+    ${raritySelect('laserTuning','Laser tuning')}${calcField('laserTuneRemaining','Tuning ore volume remaining (m3 extracted)',10000)}
+    ${calcField('miningTools','Simultaneously active mining tools',1,'step="1" max="2"')}
+    ${calcField('miningHours','Forecast hours',8,'max="168"')}${calcField('droneDistance','One-way distance to station',5)}
+    <label>Drone bay<select data-calc id="miningBay"></select></label><label>Total drone bay capacity<input id="bayCapacity" type="number" readonly></label>
+    </div><input id="droneTier" type="hidden"><div id="laserresource" class="mining-resource-title"></div>${fleetUI()}
+    ${resetButton('drone')}<div id="droneout" class="result" aria-live="polite"></div><div id="dronedetails"></div>
+    <p class="small muted">The trip simulation starts with drones aboard and assumes continuous fuel and free destination storage. It includes waiting for full loads, round trips, cargo pauses and tuning depletion. Server ticks, unloading delays, mixed cargo slot packing and asteroid depletion are excluded. With two active tools, the chosen laser gets half power; the other tool's cargo is not included. Reduce usable cargo to reserve space for it.</p>`);
+}
+function calcUI() {
+    return panel('Ore refining cost',`<p>The ore market quotes credits per m3 of refined yield, not raw volume.</p><div class="fields">${calcField('ore','Ore quantity (m3)',100)}${calcField('quality','Quality (%)',15,'max="100"')}${calcField('oreprice','Purchase price (credits)',3.98)}${calcSelect('orePriceBasis','Price applies to',[{value:'yield',label:'Each m3 of refined yield'},{value:'raw',label:'Each m3 of raw ore'}],'yield')}${calcSelect('oreType','Ore type',['Ordinary ore','Ice'],'Ordinary ore')}</div>${resetButton('ore')}<div id="oreout" class="result" aria-live="polite"></div>`) +
+    panel('Printing and market',`<div class="fields">${calcSelect('recipe','Printed item',D.printing.slice().sort(sortName).map(x=>x.name),'T4 Station Design Package')}${calcField('printQty','Number of prints',1,'step="1" max="100"')}${calcField('materialcost','Uniform refined price (credits/m3)',50)}${calcSelect('printingPriceMode','Material pricing',['Uniform','Individual'],'Individual')}${calcField('listing','Sale price per item (credits)',500)}</div><div id="printprices"></div>
+    <details class="advanced"><summary>Specialized printing station</summary><div class="fields">${calcSelect('printSpecialty','Station specialty',['None',...D.resources.filter(x=>x!=='Ice')],'None')}${calcSelect('printFamily','Printing specialization',['None',...D.specializations.map(x=>x.name)],'None')}${calcSelect('printLocalOre','Use station-specialty ore',['No','Yes'],'No')}${calcField('printOreQuality','Local ore purity (%)',25,'max="100"')}</div><p class="small muted">Eligible prints run 50% faster. Local ore is automatically refined first; its extra processing time and refining fee are included here. No market buying fees, mining, hauling or queue delays are included.</p></details>${resetButton('printing')}<div id="printout" class="result" aria-live="polite"></div>`) + travelPanel() + miningPanel();
+}
+function syncMinedOre() {
+    const laser=D.mining_lasers.find(x=>x.name===$('laser')?.value),select=$('minedore');if(!laser||!select)return;
+    const current=select.value||saved.calcs.minedore;
+    select.innerHTML=laser.targets.map(x=>`<option>${esc(x)}</option>`).join('');
+    select.value=laser.targets.includes(current)?current:laser.targets[0];
+    saved.calcs.minedore=select.value;
+    $('laserresource').textContent='Resource being mined: '+select.value;
+}
 function syncTravelEngine() {
-    } if ($('travelout')) { const hull = D.ships.find(ship => ship.name === $('travelHull').value);
-    const engines = D.engines.filter(engine => engine.tier <= hull.tier);
-    const select = $('travelengine');
-    select.innerHTML = hull.integrated_drive ? '<option>Integrated drive</option>' :
-        engines.map(engine => `<option>${esc(engine.name)}</option>`).join('');
-    if (!hull.integrated_drive && engines.some(engine => engine.name === saved.calcs.travelengine))
-        select.value = saved.calcs.travelengine;
-    select.disabled = Boolean(hull.integrated_drive);
+    const hull=D.ships.find(x=>x.name===$('travelHull')?.value),select=$('travelengine');if(!hull||!select)return;
+    const current=select.value||saved.calcs.travelengine;
+    const engines=D.engines.filter(x=>x.tier<=hull.tier);
+    select.innerHTML=hull.integrated_drive?'<option>Integrated drive</option>':engines.map(x=>`<option>${esc(x.name)}</option>`).join('');
+    if(!hull.integrated_drive)select.value=engines.some(x=>x.name===current)?current:engines.at(-1)?.name;
+    select.disabled=!!hull.integrated_drive;
+    saved.calcs.travelengine=select.value;
+    $('tanks').disabled=!hull.fuel_slots;if(!hull.fuel_slots){$('tanks').value='0';saved.calcs.tanks='0';}
 }
-
+function syncMiningHull(updateCargo=false) {
+    const hull=D.ships.find(x=>x.name===$('miningHull')?.value);if(!hull)return;
+    $('droneTier').value=hull.tier;
+    const bay=$('miningBay'),current=bay.value||saved.calcs.miningBay;
+    const bays=D.fabrication_recipes.filter(x=>x.spec.type==='drone_bay'&&x.tier<=hull.tier);
+    bay.innerHTML=hull.drone_bays?bays.map(x=>`<option>${esc(x.name)}</option>`).join(''):'<option>No drone bay mount</option>';
+    if(hull.drone_bays)bay.value=bays.some(x=>x.name===current)?current:bays.at(-1)?.name;
+    bay.disabled=!hull.drone_bays;saved.calcs.miningBay=bay.value;
+    const selectedBay=D.fabrication_recipes.find(x=>x.name===bay.value);
+    $('bayCapacity').value=selectedBay?(selectedBay.spec.capacity*hull.drone_bays):0;
+    if(updateCargo || saved.calcs.shipcargo===undefined){$('shipcargo').value=String(hull.cargo_slots*hull.slot_depth_m3*(1+read('miningExpansions'))*(1+.05*rank('Cargo Management')));saved.calcs.shipcargo=$('shipcargo').value;}
+}
+function priceDefault(name) {return name==='Gold'?100:name==='Silver'?75:name==='Titanium Steel'?80.06:D.alloys.some(x=>x.name===name)?115:50;}
+function printPriceFields() {
+    if(!$('printprices'))return;
+    const rec=D.printing.find(x=>x.name===$('recipe').value);if(!rec)return;
+    const individual=$('printingPriceMode').value==='Individual';
+    $('printprices').hidden=!individual;$('materialcost').disabled=individual;
+    $('printprices').innerHTML=individual?`<div class="fields material-prices">${Object.keys(rec.inputs_m3).map(name=>`<label>${esc(name)} / m3<input data-material-price="${esc(name)}" type="number" min="0" step="0.01" value="${esc(saved.calcs['materialPrice:'+name]??priceDefault(name))}"></label>`).join('')}</div>`:'';
+    document.querySelectorAll('[data-material-price]').forEach(el=>el.oninput=()=>{saved.calcs['materialPrice:'+el.dataset.materialPrice]=el.value;save();calculate();});
+}
 function bindCalcs() {
-    if ($('travelHull') && !saved.calcs.travelHull) {
-        const tier = Math.min(3, Math.max(1, Number(saved.calcs.travelTier) || 1));
-        $('travelHull').value = saved.calcs.travelengine && saved.calcs.travelengine !== 'Wayfarer'
-            ? ['Delver I', 'Delver II', 'Delver III'][tier - 1] : 'Wayfarer';
-    }
-    if ($("travelHull")) syncTravelEngine();
-    syncMinedOre();
-    const coordIds = ['x1', 'y1', 'x2', 'y2'];
-    const updateDistance = () => {
-        const coords = coordIds.map(id => Number($(id).value));
-        if (coords.some(v => !Number.isFinite(v)))
-            return;
-        const distance = Math.hypot(coords[2] - coords[0], coords[3] - coords[1]);
-        $('travelDistance').value = String(Number(distance.toFixed(2)));
-        saved.calcs.travelDistance = $('travelDistance').value;
-        saved.calcs.travelDistanceMode = 'coordinates';
-    };
-    // Coordinates are authoritative unless the last deliberate edit was a manual distance.
-    if ($('travelHull') && saved.calcs.travelDistanceMode !== 'manual')
-        updateDistance();
-    document.querySelectorAll('#content .panel input,#content .panel select').forEach(el => {
-        if (!el.id || !['ore','quality','oreprice','recipe','materialcost','listing','x1','y1','x2','y2','travelDistance','travelHull','travelengine','travelFuel','expansions','tanks','laser','minedore','bayCapacity','shipcargo','droneDistance','droneTier','miningPurity'].includes(el.id)) return;
-        const handle = () => {
-            if (el.id === 'travelHull') syncTravelEngine();
-            if (el.id === 'laser')
-                syncMinedOre();
-            saved.calcs[el.id] = el.value;
-            if (coordIds.includes(el.id))
-                updateDistance();
-            else if (el.id === 'travelDistance')
-                saved.calcs.travelDistanceMode = 'manual';
-            save();
-            calculate();
-            invalidateOptimization();
-        };
-        el.addEventListener('input', handle);
-        if (coordIds.includes(el.id))
-            el.addEventListener('change', handle);
-    });
-    if ($("fleetRows")) bindFleet();
-    calculate();
+    if($('travelHull'))syncTravelEngine();if($('miningHull')){syncMinedOre();syncMiningHull();bindFleet();}printPriceFields();
+    const coords=['x1','y1','x2','y2'];
+    const syncDistance=()=>{const [a,b,c,d]=coords.map(id=>Number($(id).value));if(![a,b,c,d].every(Number.isFinite))return;$('travelDistance').value=String(Math.hypot(c-a,d-b));saved.calcs.travelDistance=$('travelDistance').value;saved.calcs.travelDistanceMode='coordinates';};
+    if($('travelHull')&&saved.calcs.travelDistanceMode!=='manual')syncDistance();
+    document.querySelectorAll('[data-calc]').forEach(el=>el.oninput=()=>{
+        saved.calcs[el.id]=el.value;
+        if(el.id==='travelHull')syncTravelEngine();
+        if(el.id==='laser')syncMinedOre();
+        if(['miningHull','miningExpansions','miningBay'].includes(el.id))syncMiningHull(el.id!=='miningBay');
+        if(['recipe','printingPriceMode'].includes(el.id))printPriceFields();
+        if(el.id==='engineTuning'){$('engineTuneRemaining').value=read(el.id)*1000;saved.calcs.engineTuneRemaining=$('engineTuneRemaining').value;}
+        if(el.id==='laserTuning'){$('laserTuneRemaining').value=read(el.id)*10000;saved.calcs.laserTuneRemaining=$('laserTuneRemaining').value;}
+        if(coords.includes(el.id))syncDistance();else if(el.id==='travelDistance')saved.calcs.travelDistanceMode='manual';
+        save();calculate();invalidateOptimization();
+    });calculate();
 }
-
-function equipmentTierMultiplier(shipTier, equipmentTier) {
-    return Math.pow(0.8, Math.max(0, shipTier - equipmentTier));
+const equipmentTierMultiplier=M.tierPenalty;
+function travelInputs(R=rank) {
+    return {rank:R,hull:D.ships.find(x=>x.name===$('travelHull')?.value),engine:D.engines.find(x=>x.name===$('travelengine')?.value),distance:read('travelDistance'),expansions:read('expansions'),tanks:read('tanks'),tuning:read('engineTuning'),remaining:read('engineTuneRemaining'),mode:$('travelMode')?.value||'engine',acceleration:read('slingshotBoost')||5,slingshotBase:read('slingshotBase'),queueSeconds:read('slingshotQueue')};
 }
-
 function calculate() {
-    if ($('oreout')) { let ore = read('ore'), q = read('quality') / 100, out = ore * q;
-    $('oreout').innerHTML = unit(`${f(out, 3)} m³ refined · ${f(ore * read('oreprice') + fee(out))}c total · ${f(fee(out))}c processing fee`);
-    } if ($('printout')) { let rec = D.printing.find(x => x.name === $('recipe').value), material = Object.values(rec.inputs_m3).reduce((a, b) => a + b, 0) * read('materialcost'), prod = material + fee(rec.base_fee_c), listing = read('listing');
-    const listingCents = Math.round(listing * 100);
-    const market = listing <= 0 || Math.abs(listing * 100 - listingCents) > 1e-7
-        ? warnInfo(`Enter a positive price in whole cents.`)
-        : `${f((listingCents - (Math.round(listingCents * .01) + Math.round(listingCents * .01 * .98 ** rank('Market Negotiator')))) / 100 - prod)}c profit after listing and transaction fees (talent effect estimated)`;
-    $('printout').innerHTML = unit(`${f(prod)}c production · ${time(duration(rec.base_seconds, 'Printer'))} printing · ${market} · Listing cap ${f(rec.listing_limit_c)}c${listing > rec.listing_limit_c ? ' · An above-cap order requires an immediate match for at least part of the quantity.' : ''}`);
-    const hull = D.ships.find(ship => ship.name === $('travelHull').value);
-    const engine = D.engines.find(item => item.name === $('travelengine').value);
-    const dist = read('travelDistance');
-    const expansions = read('expansions'), tanks = read('tanks');
-    const charge = read('travelFuel');
-    const fuelRate = (engine?.cartridge_pct_per_distance ?? 0) * .98 ** rank('Engine Efficiency');
-    const powered = Boolean(engine?.cartridge_pct_per_distance && hull.cartridge_capacity);
-    const invalidFit = !Number.isInteger(expansions) || !Number.isInteger(tanks) ||
-        expansions + tanks > hull.utility_slots || (tanks > 0 && !hull.cartridge_capacity);
-    if (invalidFit || (powered && charge > hull.cartridge_capacity * (1 + tanks) * 100)) {
-        $('travelout').innerHTML = warnInfo('Fittings or loaded charge exceed the selected hull capacity.');
-    } else {
-        const poweredDistance = powered ? Math.min(dist, charge / fuelRate) : 0;
-        const base = hull.integrated_drive ?? engine.seconds_per_distance;
-        const unpowered = engine?.unfueled_seconds_per_distance ?? base;
-        const fitting = engine ? equipmentTierMultiplier(hull.tier, engine.tier) : 1;
-        const multiplier = hull.integrated_drive ? 1 / (1 + .025 * rank('Piloting')) : hull.travel_multiplier / fitting * (1 + .5 * expansions * .95 ** rank('Heavy Hauler')) *
-            (1 + .1 * tanks) / (1 + .025 * rank('Piloting'));
-        const seconds = (poweredDistance * base + (dist - poweredDistance) * unpowered) * multiplier;
-        const maxDistance = hull.travel_limit;
-        const warning = hull.tier > (skill('Captain') >= 30 ? 4 : skill('Captain') >= 20 ? 3 : skill('Captain') >= 10 ? 2 : 1)
-            ? warnInfo('Captain level is insufficient for the selected ship.') : hull.name === 'Swarmkeeper I' && skill('Drone Operator') < 20 ? warnInfo('Swarmkeeper I requires Drone Operator level 20.') : '';
-        $('travelout').innerHTML = unit(`${f(dist, 3)} distance · ${time(Math.ceil(seconds))} travel · ${Math.ceil(dist / maxDistance)} travel clicks (max ${maxDistance} distance/click) · ${f(poweredDistance * fuelRate)}% cartridge charge used ${warning}${fitting < 1 ? warnInfo(`Lower-tier engine: ${f((1-fitting)*100)}% speed penalty; travel time is multiplied by ${f(1/fitting,3)}.`) : ''}`);
+    if($('oreout')){
+        const q=read('quality');if(q>100||q<=0){$('oreout').innerHTML=warnInfo('Enter ore purity above 0% and no greater than 100%.');}else{
+        const out=M.cents(read('ore')*q/100),rawPrice=$('orePriceBasis').value==='raw',cost=(rawPrice?read('ore'):out)*read('oreprice'),seconds=read('ore')*($('oreType').value==='Ice'?5:10);
+        $('oreout').innerHTML=`${f(out)} m3 refined &middot; ${f(cost+fee(out))} credits including ${f(fee(out))} refining fee &middot; ${time(duration(seconds,'Refiner'))} processing. Purchase value: ${f(cost)} credits.`;}
     }
-    } if ($("droneout")) calculateFleet();
-}
-
-function craftXPPage() {
-    const recipes=D.fabrication_recipes.filter(r=>Number.isFinite(r.base_seconds)).sort(sortName);
-    return panel('Fabricator XP planner', `<p>Uses the developer-supplied skill thresholds and base fabrication time (1 XP per 120 seconds). Talent bonuses shorten work time without reducing XP.</p><div class="fields"><label>Current level<input id="craftLevel" type="number" min="1" max="100" value="${stored('craftLevel',skillProgress('Fabricator').level)}"></label><label>XP into level<input id="craftProgress" type="number" min="0" value="${stored('craftProgress',skillProgress('Fabricator').earned)}"></label><label>Target level<input id="craftTarget" type="number" min="1" max="100" value="${stored('craftTarget',40)}"></label><label>Recipe<select id="craftRecipe">${recipes.map(r=>`<option ${selected('craftRecipe',r.name)}>${esc(r.name)}</option>`).join('')}</select></label><label>Available lanes<input id="craftLanes" type="number" min="1" value="${stored('craftLanes',6)}"></label><label>Fabricator talent rank<input id="craftRank" type="number" min="0" value="${rank('Fabricator')}"></label></div><div id="craftXPResult" class="xp-results"></div><button class="action" id="craftReset">Reset XP planner</button>${xpOptimizerUI()}`);
-}
-function bindCraftXP() {
-    const ids=['craftLevel','craftProgress','craftTarget','craftRecipe','craftLanes','craftRank'];
-    function update() {
-        const level=Math.min(100,Math.max(1,Math.floor(read('craftLevel')))), target=Math.min(100,Math.max(1,Math.floor(read('craftTarget'))));
-        const progress=read('craftProgress'), r=D.fabrication_recipes.find(r=>r.name===$('craftRecipe').value);
-        const xp=r.base_seconds/120, current=xpThresholds[level]+progress, remaining=Math.max(0,xpThresholds[target]-current), count=Math.ceil(remaining/xp), lanes=Math.max(1,Math.floor(read('craftLanes')));
-        if(progress>=xpThresholds[level+1]-xpThresholds[level]){$('craftXPResult').textContent='XP into level must be below the next level requirement.';return;}
-        const metrics=[['Current total XP',f(current,0)],['Target total XP',f(xpThresholds[target],0)],['XP remaining',f(remaining,0)],['XP per item',f(xp)],['Items required',f(count,0)],['XP earned',f(count*xp)],['Fabrication fee only',f(count*fee(r.base_fee_c))+'c'],['Completion time',time(Math.ceil(count/lanes)*duration(r.base_seconds,'Fabricator'))]];
-        $('craftXPResult').innerHTML=metrics.map(([k,v])=>`<div><span>${k}</span><strong>${v}</strong></div>`).join('')+'<p class="small muted">Assumes all ingredients ready, identical jobs, no queue delays, and fractional XP retained. Fees exclude ingredients.</p>';
+    if($('printout'))calculatePrint();
+    if($('travelout')){
+        const o=travelInputs(),r=M.travel(o);
+        if(r.error)$('travelout').innerHTML=warnInfo(esc(r.error));else{
+            const warnings=[];if(skill('Captain')<Math.max(1,(o.hull.tier-1)*10))warnings.push('Captain level is below this hull\'s requirement.');
+            if(o.hull.name==='Swarmkeeper I'&&skill('Drone Operator')<20)warnings.push('Swarmkeeper I also requires Drone Operator level 20.');
+            if(r.fit<1)warnings.push(`${f((1-r.fit)*100)}% engine speed penalty from tier mismatch.`);
+            const text=r.mode==='slingshot'?`${time(r.seconds)} flight + ${time(r.queueSeconds)} queue = ${time(r.totalSeconds)} total &middot; ${r.coins} Silver Coin(s) &middot; maximum direct distance ${r.maxDistance}. ${r.estimatedBase?'Slingshot base-time estimate; check the in-game preview.':'Uses your entered in-game Slingshot base time.'}`:`${time(r.seconds)} travel &middot; ${r.clicks} travel click(s), max ${r.maxDistance} distance per click &middot; ${f(r.tunedDistance)} tuned distance used &middot; ${f(r.remaining)} tuning remaining. No engine fuel consumed.`;
+            $('travelout').innerHTML=text+warnings.map(x=>warnInfo(esc(x))).join('');
+        }
     }
-    ids.forEach(id=>$(id).addEventListener('input',()=>{if(id==='craftRank')window.profile.talents.Fabricator=read(id);saved.calcs[id]=$(id).value;save();update();updateXPRecommendations();}));
-    $('xpFaction').value=saved.calcs.xpFaction||'Directorate';$('xpFaction').onchange=()=>{saved.calcs.xpFaction=$('xpFaction').value;save();updateXPRecommendations();};document.querySelectorAll('[data-xp-price],[data-xp-stock]').forEach(e=>e.oninput=()=>{saved.calcs[(e.dataset.xpPrice!==undefined?'xpPrice:':'xpStock:')+(e.dataset.xpPrice??e.dataset.xpStock)]=e.value;save();updateXPRecommendations();});
-    $('craftReset').onclick=()=>{ids.forEach(id=>delete saved.calcs[id]);save();render();};update();updateXPRecommendations();
+    if($('droneout'))calculateFleet();
 }
-
-// Expand fabrication inputs to refined materials. Unknown dependencies are excluded.
-function xpMaterialNeeds(recipe) {
-    const materials={}; let valid=true;
-    function visit(r,count,path){
-        if(!r||path.includes(r.name)){valid=false;return;}
-        for(const [name,q] of Object.entries(r.inputs_m3||{}))materials[name]=(materials[name]||0)+q*count;
-        for(const [name,q] of Object.entries(r.inputs_items||{}))visit([...D.printing,...D.fabrication_recipes].find(x=>x.name.toLowerCase()===name.toLowerCase()),q*count,[...path,r.name]);
+function calculatePrint() {
+    const r=D.printing.find(x=>x.name===$('recipe').value),count=read('printQty'),priceMode=$('printingPriceMode').value;
+    if(!r)return;
+    if(!Number.isInteger(count)||count<1||count>100){$('printout').innerHTML=warnInfo('Choose 1 to 100 prints in one batch.');return;}
+    const material=Object.entries(r.inputs_m3).reduce((sum,[name,v])=>sum+v*(priceMode==='Individual'?n(saved.calcs['materialPrice:'+name]??priceDefault(name)):read('materialcost')),0);
+    const station=$('printSpecialty').value,family=D.specializations.find(x=>x.name===$('printFamily').value),stationId=Object.keys(D.item_names).find(x=>D.item_names[x]===station);
+    const specialized=!!family?.eligibleSpecialties.includes(stationId)&&family.recipeIds.includes(r.id);
+    let extraFee=0,extraTime=0,raw=0;
+    if($('printLocalOre').value==='Yes'){
+        const q=read('printOreQuality')/100;if(!specialized||!r.inputs_m3[station]||q<=0||q>1){$('printout').innerHTML=warnInfo('Local ore requires a matching station specialty, an eligible print family, and purity above 0% and no greater than 100%.');return;}
+        raw=r.inputs_m3[station]*count/q;extraTime=duration(raw*10/2,'Refiner');extraFee=fee(r.inputs_m3[station]*count);
     }
-    visit(recipe,1,[]);return valid?materials:null;
+    const prod=material*count+fee(r.base_fee_c*count)+extraFee,gross=read('listing')*count,market=M.market(gross,rank('Market Negotiator'));
+    $('printout').innerHTML=`<strong>${f(prod/count)} credits per item</strong> &middot; ${f(prod)} total for ${count}<br>Materials: ${f(material*count)} &middot; printing: ${f(fee(r.base_fee_c*count))} &middot; local refining: ${f(extraFee)} credits<br>Processing: ${time(duration(r.base_seconds*count,'Printer')/(specialized?1.5:1)+extraTime)}${specialized?' (50% faster printing)':''}${raw?` &middot; ${f(raw)} m3 local ${esc(station)} ore`:''}<br>Listing fee: ${f(market.listing)} &middot; sale fee: ${f(market.sale)} &middot; net profit: <strong>${f(market.net-prod)} credits</strong><br>Estimated break-even per item: ${f(M.breakEven(prod/count,rank('Market Negotiator')))} credits<p class="small muted">Local ore is valued at its refined yield using the material price above. Fees are rounded in cents; partial fills and per-order rounding can change actual proceeds.</p>`;
 }
-function xpOptimizerUI(){
-    const names=[...new Set(D.printing.flatMap(r=>Object.keys(r.inputs_m3||{})))].sort();
-    return `<h3>Resource-efficient fabrication</h3><p>Rank by refined material cost per XP. Enter your own prices (c/m³); defaults of 1 compare material volume, not market value. Inventory is refined stock, with no purchases assumed for the inventory recommendation.</p><div class="scroll"><table><thead><tr><th>Material</th><th>Price (c/m³)</th><th>Available m³</th></tr></thead><tbody>${names.map(name=>`<tr><td>${esc(name)}</td><td><input type="number" min="0" step="any" data-xp-price="${esc(name)}" value="${stored('xpPrice:'+name,1)}"></td><td><input type="number" min="0" step="any" data-xp-stock="${esc(name)}" value="${stored('xpStock:'+name,0)}"></td></tr>`).join('')}</tbody></table></div><label>Available faction <select id="xpFaction"><option value="Directorate">Directorate</option><option value="Veyra">Veyran</option><option value="All">Both</option></select></label><div id="xpRecommendations"></div>`;
-}
-function updateXPRecommendations(){
-    const output=$('xpRecommendations');if(!output)return;
-    const prices={},stock={};document.querySelectorAll('[data-xp-price]').forEach(e=>prices[e.dataset.xpPrice]=n(e.value));document.querySelectorAll('[data-xp-stock]').forEach(e=>stock[e.dataset.xpStock]=n(e.value));
-    const level=Math.max(1,Math.min(100,Math.floor(read('craftLevel'))));const faction=$('xpFaction').value;
-    const rows=D.fabrication_recipes.filter(r=>r.base_seconds>0&&(!r.requiredLevel||r.requiredLevel<=level)&&(!r.faction||faction==='All'||r.faction===faction)).flatMap(r=>{
-        const m=xpMaterialNeeds(r);if(!m||!Object.keys(m).length)return [];
-        const xp=r.base_seconds/120,cost=Object.entries(m).reduce((s,[k,v])=>s+v*(prices[k]??1),0),count=Math.floor(Math.min(...Object.entries(m).map(([k,v])=>(stock[k]||0)/v)));
-        return [{name:r.name,xp,cost,count,ratio:cost/xp}];
-    });
-    const cheap=rows.slice().sort((a,b)=>a.ratio-b.ratio).slice(0,8), affordable=rows.filter(r=>r.count>0).sort((a,b)=>b.count*b.xp-a.count*a.xp).slice(0,8);
-    output.innerHTML='<h3>Lowest material cost per XP</h3>'+table(['Recipe','XP/item','Material cost/item','Cost/XP'],cheap.map(r=>[r.name,f(r.xp),f(r.cost)+'c',r.ratio.toFixed(3)]))+'<h3>Best single-recipe use of your inventory</h3>'+(affordable.length?table(['Recipe','Craftable quantity','XP'],affordable.map(r=>[r.name,r.count,f(r.count*r.xp)])):'<p>No complete recipes fit the entered inventory.</p>')+'<p class="small muted">Excludes processing fees, intermediate fabrication XP, existing components and mixed-recipe optimization. Uses proportional refined inputs; checks recorded fabrication level and faction only. Unknown dependencies are excluded.</p>';
-}
-
-function sharedCalculatorPanel(kind){const t=document.createElement('template');t.innerHTML=calcUI();return t.content.querySelector(kind==='travel'?'#travelout':'#droneout').closest('section').outerHTML;}
+function sharedCalculatorPanel(kind){return kind==='travel'?travelPanel():miningPanel();}

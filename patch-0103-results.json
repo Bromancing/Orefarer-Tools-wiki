@@ -1,0 +1,97 @@
+{
+  "groups": 23,
+  "results": [
+    {
+      "name": "Separate base-client and patched-version provenance",
+      "status": "passed"
+    },
+    {
+      "name": "All 611 blueprints retained",
+      "status": "passed"
+    },
+    {
+      "name": "All material specialization crystal costs match family and tier",
+      "status": "passed"
+    },
+    {
+      "name": "Mining specializations use exactly 10 heads per constituent at every tier",
+      "status": "passed"
+    },
+    {
+      "name": "T2 examples: 14 shuttle and 24 mining/Atlas crystals",
+      "status": "passed"
+    },
+    {
+      "name": "Alloy matching crystals and two constituent heads",
+      "status": "passed"
+    },
+    {
+      "name": "Ice and deployable crystal mapping uses source material",
+      "status": "passed"
+    },
+    {
+      "name": "Fuelless Porter blueprint cartridges halved, Boomerang unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "Combined Fuelless/material variant retains proper source blueprint",
+      "status": "passed"
+    },
+    {
+      "name": "Specialized deployables may copy base blueprints",
+      "status": "passed"
+    },
+    {
+      "name": "Crystal items resolve but are not fabricated",
+      "status": "passed"
+    },
+    {
+      "name": "Same-rarity used Rare reroll has 7% recharge chance",
+      "status": "passed"
+    },
+    {
+      "name": "Epic used reroll is permitted with 0.1% recharge chance",
+      "status": "passed"
+    },
+    {
+      "name": "Low selected target cannot bypass current-rarity recharge threshold",
+      "status": "passed"
+    },
+    {
+      "name": "Unused already-met target still costs zero",
+      "status": "passed"
+    },
+    {
+      "name": "Reroll below current leaves rarity and usage intact",
+      "status": "passed"
+    },
+    {
+      "name": "Matching or higher reroll resets usage",
+      "status": "passed"
+    },
+    {
+      "name": "Used reroll with zero allowed attempts cannot recharge",
+      "status": "passed"
+    },
+    {
+      "name": "Next-tier material carryover charges 12 crystals and no heads",
+      "status": "passed"
+    },
+    {
+      "name": "Combined shuttle carryover charges only 7 crystals and 25 LH cartridges",
+      "status": "passed"
+    },
+    {
+      "name": "Dropping Fuelless refunds cartridges and may retain material",
+      "status": "passed"
+    },
+    {
+      "name": "Scrap Handler refund floor, cap and explicitly unconfirmed rounding",
+      "status": "passed"
+    },
+    {
+      "name": "Skip-tier carryover rejected",
+      "status": "passed"
+    }
+  ]
+}

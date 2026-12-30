@@ -1,6 +1,6 @@
-/* Orefarer Wiki v13 — cart.js */
+/* Orefarer Wiki v13  -  cart.js */
 
-function cartUI() { let entries = Object.entries(saved.cart || {}); let rows = entries.map(([key, x]) => `<tr><td>${esc(x.name)}</td><td>${esc(x.kind)}</td><td><input class="cart-qty" type="number" min="0" step="any" data-key="${esc(key)}" value="${n(x.qty)}"></td><td><button class="action cart-remove" data-key="${esc(key)}">Remove</button></td></tr>`).join(''); return panel('Shopping Cart / Crafting Planner', `<p>Build a shopping list from refined materials, printed parts, fabricated equipment, and ships. Quantities of refined products are m³; all others are item counts.</p>${cartSection("selected","Selected items",`<div class="scroll"><table><thead><tr><th>Product</th><th>Type</th><th>Quantity</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="4">Your cart is empty. Add items from the catalog pages.</td></tr>'}</tbody></table></div>`)}${cartSection("quality","Ore quality settings",`<label class="quality-toggle"><input type="checkbox" id="mineSteel" ${saved.calcs.mineSteel === 'true' ? 'checked' : ''}> Use mined alloys for Steel and Titanium Steel</label><label class="quality-toggle"><input type="checkbox" id="individualQuality" ${saved.calcs.individualQuality === 'true' ? 'checked' : ''}> Set separate ore quality percentages</label><div class="fields"><label>Universal ore quality (%)<input type="number" id="cartquality" min="0.001" max="100" step="any" value="${stored('cartquality', '15')}" ${saved.calcs.individualQuality === 'true' ? 'disabled' : ''}></label><label>Ice purity (%)<input type="number" id="cartice" min="0.001" max="100" step="any" value="${stored('cartice', '85')}"></label></div><div id="individualQualityFields" class="fields" ${saved.calcs.individualQuality === 'true' ? '' : 'hidden'}>${ORE_ORDER.map(ore => `<label>${ore} quality (%)<input type="number" class="individual-quality" data-ore="${ore}" id="cartq_${ore}" min="0.001" max="100" step="any" value="${stored('cartq_' + ore, '15')}"></label>`).join('')}</div>`)}<div class="reset-tools"><button class="action" id="cartreset">Reset cart</button></div><div id="cartresults"></div>${info('Raw-ore estimates assume uniform ore quality for each resource. Refining, printing, fabrication and ship construction work durations are summed as work time, not wall-clock completion time; queues and parallel lanes can change elapsed time. Steel and Titanium Steel default to their conventional refining recipes. Other alloys require a Veyran alloy refinery. Universal quality is the mined alloy quality. Separate qualities use both source deposits and the alloy ratio. Blueprint acquisition is separate from build costs. Material and time totals use proportional batches. Available batch sizes and rounding can change actual requirements. Ship construction times are fixed base values, reduced when a job starts with Shipwright talents. These estimates do not include mining or hauling time.')}`); }
+function cartUI() { let entries = Object.entries(saved.cart || {}); let rows = entries.map(([key, x]) => `<tr><td>${esc(x.name)}</td><td>${esc(x.kind)}</td><td><input class="cart-qty" type="number" min="0" step="any" data-key="${esc(key)}" value="${n(x.qty)}"></td><td><button class="action cart-remove" data-key="${esc(key)}">Remove</button></td></tr>`).join(''); return panel('Shopping Cart / Crafting Planner', `<p>Build a shopping list from refined materials, printed parts, fabricated equipment, and ships, containers, and blueprint production. Quantities of refined products are m³; all others are item counts.</p>${cartSection("selected","Selected items",`<div class="scroll"><table><thead><tr><th>Product</th><th>Type</th><th>Quantity</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="4">Your cart is empty. Add items from the catalog pages.</td></tr>'}</tbody></table></div>`)}${cartSection("quality","Ore quality settings",`<label class="quality-toggle"><input type="checkbox" id="mineSteel" ${saved.calcs.mineSteel === 'true' ? 'checked' : ''}> Use mined alloys for Steel and Titanium Steel</label><label class="quality-toggle"><input type="checkbox" id="individualQuality" ${saved.calcs.individualQuality === 'true' ? 'checked' : ''}> Set separate ore quality percentages</label><div class="fields"><label>Universal ore quality (%)<input type="number" id="cartquality" min="0.001" max="100" step="any" value="${stored('cartquality', '15')}" ${saved.calcs.individualQuality === 'true' ? 'disabled' : ''}></label><label>Ice purity (%)<input type="number" id="cartice" min="0.001" max="100" step="any" value="${stored('cartice', '85')}"></label></div><div id="individualQualityFields" class="fields" ${saved.calcs.individualQuality === 'true' ? '' : 'hidden'}>${ORE_ORDER.map(ore => `<label>${ore} quality (%)<input type="number" class="individual-quality" data-ore="${ore}" id="cartq_${ore}" min="0.001" max="100" step="any" value="${stored('cartq_' + ore, '15')}"></label>`).join('')}</div>`)}<div class="reset-tools"><button class="action" id="cartreset">Reset cart</button></div><div id="cartresults"></div>${info('Raw-ore estimates assume uniform ore quality for each resource. Refining, printing, fabrication and ship construction work durations are summed as work time, not wall-clock completion time; queues and parallel lanes can change elapsed time. Steel and Titanium Steel default to their conventional refining recipes. Other alloys require a Veyran alloy refinery. Universal quality is the mined alloy quality. Separate qualities use both source deposits and the alloy ratio. Blueprint acquisition is separate unless you also add its production to the cart. Specialization source blueprints remain supply requirements. Copy-source craft ownership is required and is not purchased in the estimate. Material and time totals use proportional batches. Available batch sizes and rounding can change actual requirements. Ship construction times are fixed base values, reduced when a job starts with Shipwright talents. These estimates do not include mining or hauling time.')}`); }
 
 function planCart(entries, inventory = {}) {
     const totals = {}, direct = {}, indirect = {}, used = {}, remaining = {...inventory};
@@ -12,8 +12,12 @@ function planCart(entries, inventory = {}) {
         remaining[key] = n(remaining[key]) - take; add(used, key, take);
         return qty - take;
     }
-    let raw = {}, refined = {}, blueprints = {}, stages = { refining: 0, printing: 0, fabrication: 0, shipbuilding: 0 }, costs = { refining: 0, printing: 0, fabrication: 0 }, missing = [];
-    let quality = Math.max(.00001, Math.min(100, read('cartquality'))) / 100, oreQuality = name => saved.calcs.individualQuality === 'true' ? Math.max(.00001, Math.min(100, read('cartq_' + name))) / 100 : quality, iceQuality = Math.max(.00001, Math.min(100, read('cartice'))) / 100;
+    let raw = {}, refined = {}, blueprints = {}, crystals = {}, stages = { refining: 0, printing: 0, fabrication: 0, shipbuilding: 0, blueprints: 0 }, costs = { refining: 0, printing: 0, fabrication: 0, blueprints: 0 }, missing = [];
+    const qualityValue=(id,def)=>n($(id)?.value??saved.calcs[id]??def);
+    let quality = Math.max(.00001, Math.min(100, qualityValue('cartquality',15))) / 100;
+    const oreQuality = name => saved.calcs.individualQuality === 'true' ? Math.max(.00001,Math.min(100,qualityValue('cartq_'+name,15)))/100 : quality;
+    const iceQuality = Math.max(.00001,Math.min(100,qualityValue('cartice',85)))/100;
+
     const add = (obj, k, v) => { obj[k] = (obj[k] || 0) + v; };
     const refine = (name, qty, depth = 0, isDirect = false) => { qty = demand("refined", name, qty, isDirect); if (qty <= 0)
         return; if (depth > 12) {
@@ -40,7 +44,6 @@ function planCart(entries, inventory = {}) {
     }
     const alloy = D.alloys.find(a => a.name === name);
     if (alloy) {
-        if(name==='Titanium Steel' && saved.calcs.individualQuality==='true'){missing.push('Titanium Steel mined ratio changed in 0.8.9; verify in game or use universal alloy quality.');return;}
         const yieldFraction = saved.calcs.individualQuality === 'true'
             ? Math.max(0, 1 - Math.abs(oreQuality(alloy.primary) - alloy.share) -
                 Math.abs(oreQuality(alloy.secondary) - (1 - alloy.share))) : quality;
@@ -61,6 +64,7 @@ function planCart(entries, inventory = {}) {
     } stages.printing += qty * duration(r.base_seconds, 'Printer'); costs.printing += qty * fee(r.base_fee_c); for (let [k, v] of Object.entries(r.inputs_m3))
         refine(k, qty * v); };
     const component = (name, qty, isDirect = false) => {
+        if ((D.crystal_items||[]).some(x=>x.name===name)) { const needed=demand('crystal',name,qty,isDirect); if(needed)add(crystals,name,needed); return; }
         if (D.printing.some(r => r.name === name)) return printed(name, qty, isDirect);
         const recipe = D.fabrication_recipes.find(r => r.name === name);
         if (!recipe) {
@@ -72,20 +76,36 @@ function planCart(entries, inventory = {}) {
         path.add(name);
         stages.fabrication += qty * duration(recipe.base_seconds, 'Fabricator');
         costs.fabrication += qty * fee(recipe.base_fee_c);
+        for (const [material, amount] of Object.entries(recipe.inputs_m3||{})) refine(material,qty*amount);
         for (const [part, amount] of Object.entries(recipe.inputs_items))
             component(part, qty * amount, isDirect && entries.some(x => x.name === name && (x.kind === "fabricated" || x.kind === "laser")));
+        path.delete(name);
+    };
+    const makeBlueprint = (name,qty,isDirect=false) => {
+        qty=demand('blueprint',name,qty,isDirect);if(!qty)return;
+        if(path.has(name)){missing.push('Circular blueprint: '+name);return;}
+        const b=D.blueprints.find(x=>x.name===name);
+        if(!b){missing.push('Unknown blueprint: '+name);return;}
+        path.add(name);stages.blueprints+=qty*duration(b.seconds,'Blueprint Engineer');costs.blueprints+=qty*b.fee;
+        for(const [part,amount] of Object.entries(b.requirements||{})) {
+            if(D.blueprints.some(x=>x.name===part))add(blueprints,part,qty*amount);
+            else if(isRefinedName(part))refine(part,qty*amount);
+            else component(part,qty*amount);
+        }
         path.delete(name);
     };
     for (let x of entries) {
         let qty = n(x.qty);
         if (!qty)
             continue;
+        if(x.kind!=='refined'&&!Number.isInteger(qty)){missing.push('Whole item quantities required: '+x.name);continue;}
         if (x.kind === 'refined')
             refine(x.name, qty, 0, true);
         else if (x.kind === 'printed')
             printed(x.name, qty, true);
         else if (x.kind === 'laser' || x.kind === 'fabricated')
             component(x.name, qty, true);
+        else if (x.kind === 'blueprint') makeBlueprint(x.name,qty,true);
         else if (x.kind === 'ship') {
             const blueprint = D.blueprints.find(b => b.craft === x.name);
             const ship = D.ships.find(s => s.name === (blueprint?.model || x.name));
@@ -100,7 +120,12 @@ function planCart(entries, inventory = {}) {
             stages.shipbuilding += qty * ship.construction_hours * 3600 / (1 + rank('Shipwright') * .02);
         }
     }
-    return {raw, refined, blueprints, stages, costs, missing, totals, direct, indirect, used};
+    for(const [name,qty] of Object.entries(blueprints)) {
+        const produced=entries.filter(x=>x.kind==='blueprint'&&x.name===name).reduce((s,x)=>s+n(x.qty),0);
+        blueprints[name]=Math.max(0,qty-produced);
+        if(!blueprints[name])delete blueprints[name];
+    }
+    return {raw, refined, blueprints, crystals, stages, costs, missing, totals, direct, indirect, used};
 }
 
 function cartSection(id, title, body) {
@@ -135,7 +160,7 @@ function cartBreakdown() {
         }).join('');
         return cartSection(kind,title,`<div class="scroll"><table><thead><tr><th>Component</th><th>Gross required</th>${detailed?'<th>Direct</th><th>Indirect</th>':''}<th>Owned</th><th>Remaining</th><th>Status</th></tr></thead><tbody>${rows||'<tr><td colspan="8">None</td></tr>'}</tbody></table></div>`);
     }
-    $('cartresults').innerHTML = `${net.missing.length||gross.missing.length?'<p class="warn-label">Incomplete estimate: '+esc([...new Set([...gross.missing,...net.missing])].join('; '))+'</p>':''}<label><input type="checkbox" id="cartDetails" ${detailed?'checked':''}> Show direct and indirect quantities</label><p class="small muted">Gross totals include every dependency. Owned and completed items reduce remaining requirements. Undo restores the previous owned quantity. Raw inventory reduces mining requirements, not refining work.</p>${cartSection('blueprints','Blueprints to supply',table(['Blueprint','Copies'],Object.entries(net.blueprints)))}${section('raw','Raw resources required')}${section('refined','Refined materials required')}${section('printed','Total printed components required')}${section('fabricated','Total fabricated components required')}${cartSection('work','Remaining processing work',table(['Stage','Work time'],Object.entries(net.stages).map(([k,v])=>[k,time(v)])))}${cartSection('fees','Remaining processing fees',table(['Stage','Credits'],Object.entries(net.costs).map(([k,v])=>[k,f(v,2)+'c']))+`<p class="result">Total processing fees: ${f(Object.values(net.costs).reduce((a,b)=>a+b,0),2)}c</p>` )}`;
+    $('cartresults').innerHTML = `${net.missing.length||gross.missing.length?'<p class="warn-label">Incomplete estimate: '+esc([...new Set([...gross.missing,...net.missing])].join('; '))+'</p>':''}<label><input type="checkbox" id="cartDetails" ${detailed?'checked':''}> Show direct and indirect quantities</label><p class="small muted">Gross totals include every dependency. Owned and completed items reduce remaining requirements. Undo restores the previous owned quantity. Raw inventory reduces mining requirements, not refining work.</p>${cartSection('blueprints','Blueprints to supply separately',table(['Blueprint','Copies'],Object.entries(net.blueprints)))}${Object.keys(gross.totals).some(k=>k.startsWith('crystal|'))?section('crystal','Crystals to supply')+'<p class="small muted">Crystals must be supplied from inventory, refining drops or the market. No guaranteed ore quantity or purchase price is assumed; crystal acquisition is not included in processing fees.</p>':''}${section('raw','Raw resources required')}${section('refined','Refined materials required')}${section('printed','Total printed components required')}${section('fabricated','Total fabricated components required')}${section('blueprint','Blueprint production')}${cartSection('work','Remaining processing work',table(['Stage','Work time'],Object.entries(net.stages).map(([k,v])=>[k,time(v)])))}${cartSection('fees','Remaining processing fees',table(['Stage','Credits'],Object.entries(net.costs).map(([k,v])=>[k,f(v,2)+'c']))+`<p class="result">Total processing fees: ${f(Object.values(net.costs).reduce((a,b)=>a+b,0),2)}c</p>` )}`;
     function update(key,value) {
         if (checked[key]) return;
         inventory[key] = clampOwned(value,gross.totals[key]);

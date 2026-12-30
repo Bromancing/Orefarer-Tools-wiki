@@ -1,0 +1,98 @@
+{
+  "checks": 23,
+  "results": [
+    {
+      "name": "Header and data show game 0.10.3",
+      "status": "passed"
+    },
+    {
+      "name": "Mining specialization carries forward for 12 crystals with no extra heads",
+      "status": "passed"
+    },
+    {
+      "name": "Removing material specialization removes crystal charge",
+      "status": "passed"
+    },
+    {
+      "name": "Combined Fuelless/material upgrade adds only both tier differences",
+      "status": "passed"
+    },
+    {
+      "name": "Dropping Fuelless returns 75% of old cartridges while keeping material",
+      "status": "passed"
+    },
+    {
+      "name": "Boomerang Fuelless upgrade uses unchanged 50-cartridge difference",
+      "status": "passed"
+    },
+    {
+      "name": "Container upgrade remains base-only with irrelevant controls hidden",
+      "status": "passed"
+    },
+    {
+      "name": "T4 has no invented next-tier upgrade",
+      "status": "passed"
+    },
+    {
+      "name": "Scrap estimator includes Fuelless cartridge returns and rounding limitation",
+      "status": "passed"
+    },
+    {
+      "name": "Standard craft scrapping does not return Fuelless cartridges",
+      "status": "passed"
+    },
+    {
+      "name": "Used Rare recharge shown as 7% for one five-crystal attempt",
+      "status": "passed"
+    },
+    {
+      "name": "Used Epic can be refreshed without impossible higher-rarity target",
+      "status": "passed"
+    },
+    {
+      "name": "Lower requested target does not bypass recharge threshold",
+      "status": "passed"
+    },
+    {
+      "name": "Unused already-met target remains free",
+      "status": "passed"
+    },
+    {
+      "name": "Zero-attempt refresh reports zero probability",
+      "status": "passed"
+    },
+    {
+      "name": "Blueprint recipe UI displays crystals and fixed laser-head count",
+      "status": "passed"
+    },
+    {
+      "name": "Base deployable blueprint describes specialized source eligibility",
+      "status": "passed"
+    },
+    {
+      "name": "Cart separates crystal supply from craftable ingredients",
+      "status": "passed"
+    },
+    {
+      "name": "Owned crystals reduce remaining demand",
+      "status": "passed"
+    },
+    {
+      "name": "Fuelless Porter blueprint cart uses halved cartridge requirement",
+      "status": "passed"
+    },
+    {
+      "name": "All non-calculator patch changes documented in release notes",
+      "status": "passed"
+    },
+    {
+      "name": "Affected pages and FAQ avoid page-wide overflow at 390px",
+      "status": "passed"
+    },
+    {
+      "name": "No JavaScript errors during patch interaction tests",
+      "status": "passed"
+    }
+  ],
+  "errors": []
+}

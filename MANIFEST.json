@@ -1,0 +1,208 @@
+{
+  "release": "2.12",
+  "gameVersion": "0.10.3",
+  "faqSource": "v2.11; byte-for-byte unchanged",
+  "verification": {
+    "mathCatalogGroups": 76,
+    "randomizedHaulingCases": 120,
+    "browserChecks": 63,
+    "navigationSections": 28
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 72,
+      "sha256": "e37a8392872c616856c3e630d296e6a3182975b1bbd2f3f0c090d7be5daadcf8"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 8550,
+      "sha256": "d07ca7a371c7b31ebaa86c8494ea003882f560c52fd462a60190f9e37a91c0be"
+    },
+    {
+      "path": "Orefarer_Wiki_Standalone_v2.12.html",
+      "bytes": 1317918,
+      "sha256": "ad6792d9ae5f279c7c35bb2889704c44fdc1fb0035ba8cd93c0a91f3aa6a2cfe"
+    },
+    {
+      "path": "PATCH_NOTES_0.10.3.md",
+      "bytes": 1639,
+      "sha256": "4eaf75f1fddff2e6157ea705545b37144c99ef7adc7f1426e1bf9d46e333d654"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8929,
+      "sha256": "43e9f7bce8b2ffe35e1c381eaee8db3f02af9754622254d8c3b7208880233c61"
+    },
+    {
+      "path": "advice.js",
+      "bytes": 19352,
+      "sha256": "5883f424d7aac510cb07c2f2b2b813e71a8e2b997fe7786876f01e705af229d4"
+    },
+    {
+      "path": "bootstrap.js",
+      "bytes": 4838,
+      "sha256": "ff8efc4d922dc6544ba4682a872f44436f5ca724979a77ebdbd43f7a627bada7"
+    },
+    {
+      "path": "build.mjs",
+      "bytes": 824,
+      "sha256": "90fa4792e669aa3d6aaaa3d7cd85d4fe58834a6a37e37ac9563980e0a3007de4"
+    },
+    {
+      "path": "calculators.js",
+      "bytes": 16786,
+      "sha256": "e577eb8fbedcbd4dd88be5b7ee411afbbe7bed4762af0d865887ac632da7d119"
+    },
+    {
+      "path": "cart.js",
+      "bytes": 16900,
+      "sha256": "029e8434a581e03c77567e1d8ac6f278bfb8a6e9a83bce832766acde5f2aded9"
+    },
+    {
+      "path": "catalog-0.10.2.json",
+      "bytes": 645870,
+      "sha256": "f3cd15313c1a5a87b03680e7e1ddc54d8fa747fdefc1eeeef69025a27eb22461"
+    },
+    {
+      "path": "core.js",
+      "bytes": 5637,
+      "sha256": "09bda3395c1602db13892e57cd8acfb6de63db9843feeaf62e218cfdbbfc3cb6"
+    },
+    {
+      "path": "data.js",
+      "bytes": 727766,
+      "sha256": "363fd0b918672a1b3f2b59fabd2e3ad51a4135df21723c631e1d4cf4c20f796c"
+    },
+    {
+      "path": "data.json",
+      "bytes": 1001889,
+      "sha256": "375ca7ae57b1a5c3f04d3c6d305d97ea1e100b655baead6e4faec4239d494851"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1577,
+      "sha256": "8efc5dbe3a23fad2eb76cc4f6e2335079ca663425f59e0035b568fcc996e71c1"
+    },
+    {
+      "path": "mechanics.js",
+      "bytes": 13277,
+      "sha256": "5d29669b16fb3dc672c7167beee195fd41ce857a0a0edb6fcff5353253a42cfe"
+    },
+    {
+      "path": "newoptimizers.js",
+      "bytes": 16197,
+      "sha256": "24f49e3f896a7d564aa611843d7cb54b0c4d92568d5ca8df908bcc5747d8864a"
+    },
+    {
+      "path": "overview-art.webp",
+      "bytes": 243682,
+      "sha256": "0fcf98b518d994fb5559b064556cfe3f50a284eb82325efae5bf4a5191ce448b"
+    },
+    {
+      "path": "pages.js",
+      "bytes": 18970,
+      "sha256": "73c20065ce0af3c1d325e3030b3c87694aecd478592e67820b919bc6bb1e1ce9"
+    },
+    {
+      "path": "profitability.js",
+      "bytes": 14898,
+      "sha256": "77b79d2a48a5fea9ead595539a9d6420578c78cfc67e12d1318cacfa16bb67bf"
+    },
+    {
+      "path": "recipes.js",
+      "bytes": 16430,
+      "sha256": "66058b7df4810069dc2969542757c8f3284492425ca4ddce761d47211553218a"
+    },
+    {
+      "path": "space-background.webp",
+      "bytes": 14978,
+      "sha256": "994a034e6be663480215e0d726cc087dd601c043fcefc77c2a3e04dcb9abade7"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 20115,
+      "sha256": "745741b2b4a6489381f435071c05988658074ca70e31bdca2617c1150213a576"
+    },
+    {
+      "path": "tests/TEST_REPORT.md",
+      "bytes": 5273,
+      "sha256": "617c26c98a7ae8f2dad67da09159f29c1c9c7119833919882758b54f7aaded01"
+    },
+    {
+      "path": "tests/browser-results.json",
+      "bytes": 3475,
+      "sha256": "720656486b469e018f05b25b57a6860dd6ef079223f94d99b96274a2afb28112"
+    },
+    {
+      "path": "tests/browser.test.py",
+      "bytes": 13310,
+      "sha256": "f4dd782e1e3601728d0a7a61ebcf621b7b7d382268aa89401f6ff57544533328"
+    },
+    {
+      "path": "tests/math-results.json",
+      "bytes": 5325,
+      "sha256": "d814498f391ecc584f53a1e0128aa24488d26043a8f300a6c9c8443b3ad18b19"
+    },
+    {
+      "path": "tests/math.test.cjs",
+      "bytes": 11457,
+      "sha256": "4c0010950b5d9c5f549f33e814beabbc51f1efca4b076924e1e9169efac88c86"
+    },
+    {
+      "path": "tests/mobile-overflow.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "tests/patch-0103-browser-results.json",
+      "bytes": 2661,
+      "sha256": "aa8d70b4de1f7166805fdfee50f157a60a11ba2961c8df0f0b0c9d63f687f91d"
+    },
+    {
+      "path": "tests/patch-0103-browser.test.py",
+      "bytes": 8842,
+      "sha256": "9b7de54668e3e4a62705b36fb616393bb42996436431dbb82c847c0481029001"
+    },
+    {
+      "path": "tests/patch-0103-results.json",
+      "bytes": 2563,
+      "sha256": "01bd962e7afbf3e1f0336df1aef0399b549a48e7bd496cb4dc8aacd50f44a0f5"
+    },
+    {
+      "path": "tests/patch-0103.test.cjs",
+      "bytes": 6729,
+      "sha256": "24685375eef297962f9819025da6996c87dbff7c58f3cf2955da5669b9eeaf55"
+    },
+    {
+      "path": "tests/profitability-browser.test.py",
+      "bytes": 4648,
+      "sha256": "3b3ad0b1afabbc493999735f3daae30670914ccf333f1de9ef28605351e47d7c"
+    },
+    {
+      "path": "tools/apply_patch_0103.py",
+      "bytes": 5669,
+      "sha256": "6dd649be770dece80776f877699755f7c8f81ad808a9022ea536a78a86cd0c65"
+    },
+    {
+      "path": "tools/import_catalog.py",
+      "bytes": 12413,
+      "sha256": "84e7cbc90e1d1c32fdc47cc7f3c4f530c2d537dbd4bee942bd22acff7c1447ce"
+    },
+    {
+      "path": "updates.js",
+      "bytes": 35862,
+      "sha256": "e399dc56edd16c4b9cf48b21d8b2957929d04e0fcd0d7cf15bf3c14ad45ce87c"
+    },
+    {
+      "path": "wiki-menu.png",
+      "bytes": 13515,
+      "sha256": "2293e4560fc47c103862e27dc065d92d4867e8c093ed4b6e0b19f46c17c27f0a"
+    },
+    {
+      "path": "xp-planner.js",
+      "bytes": 6802,
+      "sha256": "95a8f9ecd312c60ab0db6ec8531bb95739f4e7d07788bffdfbe31e4492b8145e"
+    }
+  ]
+}

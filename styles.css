@@ -771,3 +771,32 @@ header .llamanati-flavor { margin:6px 0 0; font-size:12px; font-style:italic; co
 .previous-releases .overview-artwork { margin:0 12px 12px; }
 nav button.subnav {padding-left:24px;font-size:.9em} .faq-item summary{cursor:pointer;font-weight:600} .faq-item p{line-height:1.6} .fleet-row{align-items:end;margin:8px 0} .op-limit{margin:8px 0}
 .optimizer-nav summary{cursor:pointer;padding:10px;font-weight:700;color:#d5dfd8}.optimizer-nav button{display:block;width:100%}.faq-item p{white-space:pre-line}
+
+/* 2.10: retain the existing theme with wrapping for new controls and provenance. */
+.overview-links { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+.panel p, .panel code, .panel .small { overflow-wrap:anywhere; }
+.release-label { color:var(--gold); font-weight:600; }
+.warn-wrap { margin-left:8px; margin-right:4px; }
+.result > .warn-wrap { display:inline-flex; gap:5px; align-items:center; }
+input[readonly], input:disabled { opacity:.65; }
+#export-settings, #import-settings { max-width:100%; }
+#content input[type=file] { display:block; width:100%; min-width:0; padding:4px 0; }
+.reset-tools > label { min-width:0; max-width:100%; }
+.advanced { margin:12px 0; }
+.advanced > summary { cursor:pointer; color:var(--gold); font-weight:600; }
+.fleet-row { display:flex; flex-wrap:wrap; gap:8px; }
+@media(max-width:600px) {
+  .overview-links .action { flex:1 1 140px; }
+  .reset-tools { flex-wrap:wrap; }
+  .panel { padding:16px; }
+  .wiki-guide { align-items:flex-start; }
+}
+.result strong.warn-label, .warn-label { color:#ff8989; }
+
+/* Context-only upgrade controls must respect the HTML hidden attribute. */
+.fields > label[hidden] { display: none !important; }
+/* 2.12 grouped sidebar and profitability planner */
+nav .nav-group{min-width:0;border-bottom:1px solid var(--line);padding:3px 0 6px}nav .nav-group:last-child{border-bottom:0}nav .nav-group summary{cursor:pointer;padding:9px 7px;font-size:.82rem;font-weight:700;line-height:1.35;color:#c8d5ca}nav .nav-group button{display:block;width:100%;padding:8px 8px 8px 19px;font-size:.88rem;line-height:1.35}nav .nav-group button[aria-current=page]{font-weight:700}.profit-table select{min-width:170px;max-width:100%;width:100%}.profit-table input,.profit-prices input{width:100%;min-width:90px}.profit-table td small,.profit-prices td small{display:block;color:#a8b6ae;font-size:.8em}.profit-table{margin-bottom:12px}.profit-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.profit-summary>div{border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}.profit-summary small,.profit-summary strong{display:block}.profit-summary strong{font-size:1.2rem;margin-top:6px;overflow-wrap:anywhere}.profit-prices td:first-child{min-width:145px}.profit-prices input{max-width:160px}.profit-table table{min-width:650px}.profit-prices table{min-width:530px}@media(max-width:780px){nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}nav .nav-group{padding:0;border-bottom:0}nav .nav-group summary{font-size:.77rem}nav .nav-group button{font-size:.8rem;padding-left:12px}.profit-summary{grid-template-columns:1fr 1fr}.profit-summary strong{font-size:1rem}}
+@media(max-width:780px){
+.profit-table table,.profit-prices table{display:block;min-width:0;width:100%}.profit-table thead,.profit-prices thead{display:none}.profit-table tbody,.profit-prices tbody{display:block}.profit-table tr,.profit-prices tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.profit-table td,.profit-prices td{display:block;min-width:0!important;padding:3px 0;border:0}.profit-table td:first-child,.profit-prices td:first-child{grid-column:1/-1}.profit-table select,.profit-table input,.profit-prices input{min-width:0;max-width:none;width:100%}.profit-table td:nth-child(2):before,.profit-table td:nth-child(3):before,.profit-products td:nth-child(4):before,.profit-prices td:nth-child(2):before,.profit-prices td:nth-child(3):before,.profit-prices td:nth-child(4):before{display:block;font-size:.76rem;color:#d7c9aa;margin-bottom:4px}.profit-table td:nth-child(2):before{content:'Quantity'}.profit-products td:nth-child(3):before{content:'Revenue type'}.profit-products td:nth-child(4):before{content:'Reward per unit'}.profit-owned td:nth-child(3):before{content:'Ore quality (%)'}.profit-prices td:nth-child(2):before{content:'Best Bid'}.profit-prices td:nth-child(3):before{content:'Best Ask'}.profit-prices td:nth-child(4):has(input){grid-column:1/-1}.profit-prices td:nth-child(4):has(input):before{content:'NPC ore (raw m³)'}.profit-prices td:nth-child(4):not(:has(input)){display:none}.profit-table td[colspan]{grid-column:1/-1}.profit-table td:last-child{align-self:end;text-align:right}
+}

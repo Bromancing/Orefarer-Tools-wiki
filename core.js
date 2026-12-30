@@ -1,10 +1,10 @@
-/* Orefarer Wiki v13 — core.js */
+/* Orefarer Wiki v13  -  core.js */
 
 let D;
 
 let active = 'Overview';
 
-const sections = ['Overview', 'Advice for New Players / FAQ', 'Resources & Refining', 'Printing', 'Mining Lasers', 'Engines', 'Drones', 'Drone Bays', 'Utility Equipment', 'Station Equipment', 'Ships', 'Blueprints', 'Equipment Upgrades', 'Stations & Projects', 'Skills & Talents', 'Calculators', 'Shopping Cart', 'Legacy Content', 'Patch Notes', 'Talent Optimizer','Mining & Drone Optimizer','Production Efficiency','Talent Allocation Planner'];
+const sections = ['Overview', 'Advice for New Players / FAQ', 'Resources & Refining', 'Printing', 'Mining Lasers', 'Engines', 'Drones', 'Drone Bays', 'Utility Equipment', 'Station Equipment', 'Ships', 'Blueprints', 'Equipment Upgrades', 'Stations & Projects', 'Skills & Talents', 'Calculators', 'Market & Project Profitability', 'Shopping Cart', 'Containers', 'Tuning & Crystals', 'Shipyard & Upgrades', 'Fabricator XP Planner', 'Legacy Content', 'Patch Notes', 'Talent Optimizer','Mining & Drone Optimizer','Production Efficiency','Talent Allocation Planner'];
 
 const $ = id => document.getElementById(id);
 
@@ -12,7 +12,7 @@ const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 
 const n = x => Math.max(0, Number(x) || 0);
 
-const f = (x, d = 2) => Number.isFinite(x) ? x.toLocaleString('en-US', { minimumFractionDigits: Math.min(2, d), maximumFractionDigits: Math.max(2, d) }) : '—';
+const f = (x, d = 2) => Number.isFinite(x) ? x.toLocaleString('en-US', { minimumFractionDigits: Math.min(2, d), maximumFractionDigits: Math.max(2, d) }) : ' - ';
 
 const fmt = o => Object.entries(o || {}).map(([k, v]) => `${f(Number(v), 2)} ${k}`).join(', ');
 
@@ -20,10 +20,10 @@ const sortName = (a, b) => a.name.localeCompare(b.name);
 
 const panel = (title, body) => `<section class="panel"><h2>${esc(title)}</h2>${body}</section>`;
 
-const table = (h, rows) => `<div class="scroll"><table><thead><tr>${h.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(x => `<td>${esc(x ?? '—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const table = (h, rows) => `<div class="scroll"><table><thead><tr>${h.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(x => `<td>${esc(x ?? ' - ')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 const time = s => { if (!Number.isFinite(s))
-    return '—'; let x = Math.round(s), h = Math.floor(x / 3600), m = Math.floor((x % 3600) / 60), sec = x % 60; return (h ? `${h}h ` : '') + (m ? `${m}m ` : '') + `${sec}s`; };
+    return ' - '; let x = Math.round(s), h = Math.floor(x / 3600), m = Math.floor((x % 3600) / 60), sec = x % 60; return (h ? `${h}h ` : '') + (m ? `${m}m ` : '') + `${sec}s`; };
 
 const rank = name => n(window.profile?.talents?.[name]);
 
@@ -63,7 +63,7 @@ try {
 catch (e) { }
 
 const save = () => { try {
-    localStorage.setItem(STORE, JSON.stringify({ profile: window.profile, calcs: saved.calcs, cart: saved.cart, recipePrefs: saved.recipePrefs }));
+    localStorage.setItem(STORE, JSON.stringify({ profile: window.profile, calcs: saved.calcs, cart: saved.cart, recipePrefs: saved.recipePrefs, schemaVersion: '2.10', migration: saved.migration }));
 }
 catch (e) { } };
 
